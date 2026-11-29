@@ -560,10 +560,10 @@
 
       function getDefaultFirebaseCfg() {
         return {
-          dbUrl: '',
+          dbUrl: 'https://toros-academy-pro-default-rtdb.firebaseio.com',
           nodePath: 'torosAcademyPro',
           authToken: '',
-          connected: false,
+          connected: true,
           autoSync: true
         };
       }
@@ -654,7 +654,7 @@
         const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
 
         return {
-          updatedAt: Date.now(),
+          updatedAt: 0,
           logoDataUrl: '',
           config: getDefaultConfig(),
           players: [
@@ -1110,6 +1110,10 @@
             state.fb = Object.assign(getDefaultFirebaseCfg(), JSON.parse(rawFb));
           }
         } catch (e) {}
+        if (!state.fb.dbUrl) {
+          state.fb.dbUrl = 'https://toros-academy-pro-default-rtdb.firebaseio.com';
+          state.fb.connected = true;
+        }
 
         try {
           const raw = SafeStorage.get(STORAGE_KEY);
@@ -1118,11 +1122,6 @@
             if (parsed && Array.isArray(parsed.players)) {
               state.db = Object.assign(getDefaultDB(), parsed);
               state.db.config = Object.assign(getDefaultConfig(), parsed.config || {});
-              if (!Array.isArray(state.db.expenses)) state.db.expenses = [];
-              if (!Array.isArray(state.db.payments)) state.db.payments = [];
-              if (!Array.isArray(state.db.sessions)) state.db.sessions = [];
-              if (!Array.isArray(state.db.notices)) state.db.notices = [];
-              if (!state.db.attendance || typeof state.db.attendance !== 'object') state.db.attendance = {};
             }
           }
         } catch (e) {}
@@ -1191,6 +1190,11 @@
             if (!silent || (remote.updatedAt && remote.updatedAt > (state.db.updatedAt || 0))) {
               state.db = Object.assign(getDefaultDB(), remote);
               state.db.config = Object.assign(getDefaultConfig(), remote.config || {});
+              if (state.db.players.length > 0 && !state.db.players.some(p => p.id === state.parentPlayerId)) {
+                state.parentPlayerId = state.db.players[0].id;
+                state.reglamentoPlayerId = state.db.players[0].id;
+              }
+              applyUrlParams();
               SafeStorage.set(JSON.stringify(state.db), STORAGE_KEY);
               updateHeaderLogoAndPWA();
               renderAll();
@@ -3636,6 +3640,9 @@
         renderAll();
         autoDetectBundledLogo();
         startAutoSyncLoop();
+        if (state.fb.connected && state.fb.dbUrl) {
+          pullFromFirebase(true);
+        }
       } catch (err) {
         const root = document.getElementById('app-root');
         if (root) {
