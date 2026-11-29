@@ -1,0 +1,3648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#552583" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Toros Academy" />
+  <title>Toros Academy Pro — Toros de Tequisquiapan</title>
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23552583'/><text x='50' y='66' font-size='54' font-family='Arial Black,sans-serif' font-weight='900' fill='white' text-anchor='middle'>T</text></svg>" />
+  <style>
+    :root {
+      --bg-obsidian: #0c0c10;
+      --bg-card: #15151e;
+      --bg-elevated: #1d1d29;
+      --border-color: #2b2b3c;
+      --toro-purple: #552583;
+      --toro-purple-mid: #6a2c91;
+      --toro-accent: #9d4edd;
+      --toro-gold: #f4a261;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Oswald', 'Arial Narrow', Impact, system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header y Navegación */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 12, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 0 0 0;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-titles h1 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.6px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .brand-titles h1 span { color: var(--toro-accent); }
+    .brand-titles p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .typographic-emblem {
+      background: linear-gradient(145deg, var(--toro-purple), #341352);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 4px 14px rgba(85, 37, 131, 0.45);
+      user-select: none;
+    }
+    .typographic-emblem .emblem-top {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+    }
+    .typographic-emblem .emblem-bottom {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #e9d5ff;
+      margin-top: 2px;
+    }
+
+    .logo-img-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-img-wrap img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .role-switcher {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .role-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-btn.active {
+      background: var(--toro-purple);
+      color: #ffffff;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: var(--bg-elevated);
+      color: #ffffff;
+    }
+    .nav-btn.active {
+      background: rgba(157, 78, 221, 0.16);
+      border-color: rgba(157, 78, 221, 0.5);
+      color: #ffffff;
+    }
+
+    main#app-root {
+      padding: 20px 0 92px 0;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    .btn-primary { background: var(--toro-purple); color: #ffffff; border-color: var(--toro-accent); }
+    .btn-primary:hover { background: var(--toro-purple-mid); }
+    .btn-accent { background: var(--toro-accent); color: #ffffff; }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-secondary { background: var(--bg-elevated); color: #e2e8f0; border-color: var(--border-color); }
+    .btn-secondary:hover { background: #262636; }
+    .btn-success { background: #16a34a; color: #ffffff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+
+    /* Tarjetas y Grillas */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--toro-accent);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 25px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(85, 37, 131, 0.45), rgba(21, 21, 30, 0.96) 65%);
+      border: 1px solid rgba(157, 78, 221, 0.4);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .grid-main-side { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; }
+
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-main-side { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .kpi-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+    .kpi-value { font-family: var(--font-display); font-size: 30px; font-weight: 700; margin: 4px 0; line-height: 1.1; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* Formularios */
+    .label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--toro-accent);
+      box-shadow: 0 0 0 2px rgba(157, 78, 221, 0.25);
+    }
+    .textarea { resize: vertical; min-height: 74px; }
+
+    /* Tablas */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 10px 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(43, 43, 60, 0.65);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-purple { background: rgba(157, 78, 221, 0.18); color: #e9d5ff; border-color: rgba(157, 78, 221, 0.45); }
+    .badge-green { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    .badge-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+
+    /* Modal y Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 10, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 74px;
+      right: 16px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      background: var(--toro-purple);
+      color: #ffffff;
+      border: 1px solid var(--toro-accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Dock móvil */
+    .mobile-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)) 4px;
+    }
+    @media (max-width: 768px) {
+      .mobile-dock { display: grid; }
+      .header-top { gap: 8px; padding-bottom: 8px; }
+      .brand-titles h1 { font-size: 18px; }
+      .brand-titles p { font-size: 10.5px; }
+      .btn { min-height: 40px; }
+      .btn-sm { min-height: 36px; }
+      .btn-xs { min-height: 32px; }
+      .input, .select, .textarea { font-size: 16px; }
+      main#app-root { padding: 14px 0 calc(96px + env(safe-area-inset-bottom, 0px)) 0; }
+      .hero-banner { padding: 14px; }
+      .section-title { font-size: 21px; }
+    }
+    .dock-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px 2px;
+      min-height: 44px;
+    }
+    .dock-btn.active { color: var(--toro-accent); }
+    .dock-icon { font-size: 16px; line-height: 1; }
+
+    /* Lienzo de firma digital */
+    .sig-pad-wrap {
+      background: #ffffff;
+      border: 2px dashed var(--toro-accent);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .code-box {
+      background: #09090d;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #e9d5ff;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Impresión */
+    @media print {
+      body { background: #ffffff !important; }
+      body * { visibility: hidden; }
+      #printable-area, #printable-area * { visibility: visible; }
+      #printable-area {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0b0b0f !important;
+        padding: 16px;
+        z-index: 9999;
+        overflow: visible !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-box" class="toast-box no-print"></div>
+
+  <!-- ENCABEZADO -->
+  <header class="app-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div id="header-logo-slot">
+            <div class="typographic-emblem">
+              <span class="emblem-top">TOROS</span>
+              <span class="emblem-bottom">TEQUISQUIAPAN</span>
+            </div>
+          </div>
+          <div class="brand-titles">
+            <h1>TOROS ACADEMY <span>PRO</span></h1>
+            <p>Academia de Flag Football Toros de Tequisquiapan</p>
+          </div>
+          <button type="button" onclick="triggerLogoUpload()" class="btn btn-secondary btn-sm">
+            Cargar Logo Original
+          </button>
+          <input type="file" id="global-logo-input" accept="image/png,image/jpeg,image/webp" onchange="handleLogoFile(event)" style="display:none" />
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="badge badge-amber" id="status-pill">● Modo Local</span>
+            <button type="button" class="btn btn-secondary btn-xs" id="quick-sync-btn" onclick="syncNow()" title="Sincronizar con Firebase">↻ Sync</button>
+            <button type="button" class="btn btn-primary btn-xs" id="install-pwa-btn" onclick="handleInstallClick()" title="Instalar en teléfono, tablet o PC">📲 Instalar</button>
+          </div>
+          <div class="role-switcher" id="role-switcher-box" role="tablist" aria-label="Selector de rol">
+            <button type="button" class="role-btn active" id="role-admin" onclick="setRole('admin')">Dirección / Admin</button>
+            <button type="button" class="role-btn" id="role-coach" onclick="setRole('coach')">Coach en Cancha</button>
+            <button type="button" class="role-btn" id="role-parent" onclick="setRole('parent')">Portal Padres / Jugador</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-bar" id="top-nav"></nav>
+    </div>
+  </header>
+
+  <main id="app-root" class="container"></main>
+
+  <nav class="mobile-dock no-print" id="mobile-dock"></nav>
+
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+    <div id="modal-body" class="modal-card"></div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const STORAGE_KEY = 'toros_academy_tequisquiapan_v10';
+      const FB_CONFIG_KEY = 'toros_academy_fb_cfg_v1';
+      let memoryFallback = null;
+      let memoryFbFallback = null;
+      let deferredInstallPrompt = null;
+      let syncIntervalId = null;
+      let timerIntervalId = null;
+
+      // Almacenamiento seguro con respaldo en memoria
+      const SafeStorage = {
+        get(key = STORAGE_KEY) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return key === FB_CONFIG_KEY ? memoryFbFallback : memoryFallback;
+          }
+        },
+        set(val, key = STORAGE_KEY) {
+          if (key === FB_CONFIG_KEY) memoryFbFallback = val;
+          else memoryFallback = val;
+          try {
+            window.localStorage.setItem(key, val);
+          } catch (e) {}
+        }
+      };
+
+      function getDefaultFirebaseCfg() {
+        return {
+          dbUrl: '',
+          nodePath: 'torosAcademyPro',
+          authToken: '',
+          connected: false,
+          autoSync: true
+        };
+      }
+
+      function getDefaultConfig() {
+        return {
+          academyName: 'Academia de Flag Football Toros de Tequisquiapan',
+          generalManagerName: 'Norma Angélica Islas Sánchez',
+          generalManagerRole: 'General Manager',
+          headCoachName: 'Coach Rogelio Alejandro Aguirre Dorantes',
+          headCoachRole: 'Head Coach',
+          registrationFee: 500,
+          monthlyFee: 650,
+          uniformFee: 950,
+          trainingDays: 'Martes y Jueves de 17:00 a 19:00 hrs • Sábados (Jornada / Scrimmage)',
+          trainingVenue: 'Campo Deportivo Tequisquiapan, Querétaro',
+          tournaments: 'Liga TNT FlagZone, Torneo Estatal Querétaro y Circuitos Regionales 2026',
+          uniformDetails: 'Paquete Oficial TAT (Jersey reversible/oficial + short sin bolsillos + juego de banderas)',
+          extraNotes: 'Las mensualidades se cubren dentro de los primeros 5 días naturales de cada mes. Es obligatorio asistir con protector bucal, short sin bolsillos e hidratación.',
+          removeBlackBg: true,
+          requirePin: false,
+          adminPin: '2026',
+          coachPin: '1234'
+        };
+      }
+
+      // Generadores de imágenes demo ligeras en canvas
+      function generateDemoAvatar(initials, jersey, bgHex) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 160; c.height = 160;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = bgHex || '#552583';
+          ctx.fillRect(0, 0, 160, 160);
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.beginPath();
+          ctx.arc(80, 62, 42, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 46px Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(initials, 80, 68);
+          ctx.fillStyle = '#e9d5ff';
+          ctx.font = 'bold 20px Arial, sans-serif';
+          ctx.fillText('#' + jersey, 80, 128);
+          return c.toDataURL('image/png');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function generateDemoIDCard(name, curp, matricula) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 360; c.height = 220;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 0, 360, 220);
+          ctx.fillStyle = '#552583';
+          ctx.fillRect(0, 0, 360, 44);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.fillText('IDENTIFICACIÓN ESCOLAR / OFICIAL (MUESTRA)', 16, 27);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(16, 62, 82, 102);
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 11px Arial, sans-serif';
+          ctx.fillText('FOTO ID', 34, 118);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 14px Arial, sans-serif';
+          ctx.fillText(name.slice(0, 26), 114, 84);
+          ctx.fillStyle = '#334155';
+          ctx.font = '12px monospace';
+          ctx.fillText('CURP: ' + curp, 114, 114);
+          ctx.fillText('EXP: ' + matricula, 114, 138);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '11px Arial, sans-serif';
+          ctx.fillText('Documento de ejemplo — reemplaza con ID real', 16, 198);
+          return c.toDataURL('image/png');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function getDefaultDB() {
+        const today = new Date().toISOString().split('T')[0];
+        const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+
+        return {
+          updatedAt: Date.now(),
+          logoDataUrl: '',
+          config: getDefaultConfig(),
+          players: [
+            {
+              id: 'TOR-001',
+              name: 'Mateo Hernández Ramírez',
+              curp: 'HERM140512HQTRMN04',
+              birthDate: '2014-05-12',
+              age: 12,
+              sex: 'Masculino',
+              category: 'U12',
+              jersey: '12',
+              position: 'QB / DB',
+              tatSize: 'YL',
+              tatStatus: 'Entregado',
+              photo: generateDemoAvatar('MH', '12', '#552583'),
+              idDocument: generateDemoIDCard('Mateo Hernández Ramírez', 'HERM140512HQTRMN04', 'TOR-001'),
+              tutorName: 'Carlos Hernández',
+              tutorPhone: '524141023489',
+              bloodType: 'O+',
+              allergies: 'Ninguna',
+              emergencyContact: 'Laura Ramírez (414-109-8821)',
+              paymentStatus: 'al_corriente',
+              monthlyFee: 650,
+              dueDate: '2026-12-05',
+              reglamentoSignature: '',
+              reglamentoSigner: '',
+              reglamentoSignedAt: '',
+              metrics: { fortyYard: 5.42, proAgility: 4.88, verticalJump: 44, lCone: 7.65 }
+            },
+            {
+              id: 'TOR-002',
+              name: 'Sofía Valentina Mendoza Cruz',
+              curp: 'MECS120923MQTRFN08',
+              birthDate: '2012-09-23',
+              age: 14,
+              sex: 'Femenino',
+              category: 'U14',
+              jersey: '7',
+              position: 'WR / RUSH',
+              tatSize: 'S',
+              tatStatus: 'Pedido',
+              photo: generateDemoAvatar('SM', '7', '#6a2c91'),
+              idDocument: generateDemoIDCard('Sofía Valentina Mendoza Cruz', 'MECS120923MQTRFN08', 'TOR-002'),
+              tutorName: 'Alejandra Cruz',
+              tutorPhone: '524141187654',
+              bloodType: 'A+',
+              allergies: 'Polen leve',
+              emergencyContact: 'Alejandra Cruz (414-118-7654)',
+              paymentStatus: 'por_vencer',
+              monthlyFee: 650,
+              dueDate: '2026-11-30',
+              reglamentoSignature: '',
+              reglamentoSigner: '',
+              reglamentoSignedAt: '',
+              metrics: { fortyYard: 5.18, proAgility: 4.65, verticalJump: 49, lCone: 7.42 }
+            },
+            {
+              id: 'TOR-003',
+              name: 'Diego Emiliano Trejo Olvera',
+              curp: 'TEOD100315HQTRLN01',
+              birthDate: '2010-03-15',
+              age: 16,
+              sex: 'Masculino',
+              category: 'U16',
+              jersey: '24',
+              position: 'RB / LB',
+              tatSize: 'M',
+              tatStatus: 'Pendiente',
+              photo: generateDemoAvatar('DT', '24', '#341352'),
+              idDocument: generateDemoIDCard('Diego Emiliano Trejo Olvera', 'TEOD100315HQTRLN01', 'TOR-003'),
+              tutorName: 'Roberto Trejo',
+              tutorPhone: '524271294510',
+              bloodType: 'O-',
+              allergies: 'Penicilina',
+              emergencyContact: 'Roberto Trejo (427-129-4510)',
+              paymentStatus: 'adeudo',
+              monthlyFee: 700,
+              dueDate: '2026-11-05',
+              reglamentoSignature: '',
+              reglamentoSigner: '',
+              reglamentoSignedAt: '',
+              metrics: { fortyYard: 4.91, proAgility: 4.42, verticalJump: 58, lCone: 7.12 }
+            }
+          ],
+          payments: [
+            { id: 'FOL-2026-001', playerId: 'TOR-001', concept: 'Mensualidad Noviembre', amount: 650, method: 'Transferencia', date: '2026-11-04' },
+            { id: 'FOL-2026-002', playerId: 'TOR-001', concept: 'Uniforme Oficial TAT', amount: 950, method: 'Transferencia', date: '2026-11-10' }
+          ],
+          expenses: [
+            { id: 'EGR-2026-001', category: 'Renta de Campo', provider: 'Unidad Deportiva Tequisquiapan', description: 'Renta mensual campo entrenamiento Tequisquiapan', paymentMethod: 'Transferencia', reference: 'SPEI-88412', authorizedBy: 'Norma Angélica Islas Sánchez', notes: 'Pago correspondiente al mes en curso', amount: 1800, date: '2026-11-03' },
+            { id: 'EGR-2026-002', category: 'Arbitrajes', provider: 'Colegio de Árbitros Querétaro', description: 'Arbitraje Jornada Liga TNT FlagZone', paymentMethod: 'Efectivo', reference: 'REC-ARB-09', authorizedBy: 'Norma Angélica Islas Sánchez', notes: '2 partidos categorías infantiles/juveniles', amount: 600, date: '2026-11-16' }
+          ],
+          attendance: {
+            [yesterday]: { 'TOR-001': 'presente', 'TOR-002': 'presente', 'TOR-003': 'retardo' },
+            [today]: { 'TOR-001': 'presente', 'TOR-002': 'presente' }
+          },
+          sessions: [
+            { id: 'SES-1', title: 'Calentamiento Dinámico y Movilidad', duration: 15, focus: 'Prevención de lesiones y activación' },
+            { id: 'SES-2', title: 'Estación 1: Mecánica de Jalón de Banderas', duration: 25, focus: 'Ángulos de persecución y breakdown' },
+            { id: 'SES-3', title: 'Estación 2: Árbol de Rutas y Timing QB-WR', duration: 30, focus: 'Slant, Out, Hitch, Corner y Post' },
+            { id: 'SES-4', title: 'Scrimmage 5v5 Situacional (Red Zone)', duration: 35, focus: 'Ejecución de playbook bajo presión' }
+          ],
+          notices: [
+            { id: 'AV-1', date: today, title: 'Jornada Oficial Liga TNT FlagZone', body: 'Cita 30 minutos antes con uniforme morado oficial TAT, protector bucal e hidratación.' },
+            { id: 'AV-2', date: yesterday, title: 'Entrega de Expedientes y Firma de Reglamento', body: 'Recordamos a padres de familia firmar el Reglamento Interno digital desde la app o en mesa de registro.' }
+          ]
+        };
+      }
+
+      // Estado global de la aplicación
+      const state = {
+        role: 'admin',
+        tab: 'dashboard',
+        lockedParentMode: false,
+        searchQuery: '',
+        categoryFilter: 'ALL',
+        payFilter: 'ALL',
+        attendanceDate: new Date().toISOString().split('T')[0],
+        coachSubTab: 'attendance',
+        parentPlayerId: 'TOR-001',
+        reglamentoPlayerId: 'TOR-001',
+        timer: { running: false, elapsedMs: 0, startTs: 0, laps: [] },
+        formMedia: { photo: '', idDocument: '' },
+        callup: {
+          category: 'ALL',
+          opponent: 'Jornada Liga TNT FlagZone',
+          date: new Date().toISOString().split('T')[0],
+          time: '09:00',
+          venue: 'Campo Deportivo Tequisquiapan',
+          selectedIds: []
+        },
+        expenseReport: {
+          from: '',
+          to: '',
+          category: 'ALL',
+          method: 'ALL'
+        },
+        fb: getDefaultFirebaseCfg(),
+        db: getDefaultDB()
+      };
+
+      // =========================================================================
+      // UTILIDADES BASE
+      // =========================================================================
+      function escapeHTML(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatMXN(val) {
+        const num = Number(val) || 0;
+        try {
+          return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(num);
+        } catch (e) {
+          return '$' + num.toFixed(0);
+        }
+      }
+
+      function formatLongDateES(dateObj) {
+        try {
+          return new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }).format(dateObj);
+        } catch (e) {
+          return new Date().toISOString().split('T')[0];
+        }
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        const item = document.createElement('div');
+        item.className = 'toast-item';
+        item.textContent = msg;
+        box.appendChild(item);
+        setTimeout(() => {
+          item.style.opacity = '0';
+          item.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => item.remove(), 260);
+        }, 2800);
+      }
+
+      function openModal(html) {
+        const body = document.getElementById('modal-body');
+        const backdrop = document.getElementById('modal-backdrop');
+        if (!body || !backdrop) return;
+        body.innerHTML = html;
+        backdrop.classList.add('open');
+      }
+
+      window.closeModal = function() {
+        const backdrop = document.getElementById('modal-backdrop');
+        if (backdrop) backdrop.classList.remove('open');
+      };
+
+      function parseCURP(raw) {
+        const curp = String(raw || '').toUpperCase().trim();
+        if (curp.length < 11) return null;
+        const yy = parseInt(curp.slice(4, 6), 10);
+        const mm = parseInt(curp.slice(6, 8), 10);
+        const dd = parseInt(curp.slice(8, 10), 10);
+        if (isNaN(yy) || isNaN(mm) || isNaN(dd) || mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+        const currentYear = new Date().getFullYear();
+        const currentYY = currentYear % 100;
+        const fullYear = yy <= currentYY ? 2000 + yy : 1900 + yy;
+        const birthDate = `${fullYear}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+        const age = Math.max(0, currentYear - fullYear);
+        const sexChar = curp.charAt(10);
+        const sex = sexChar === 'M' ? 'Femenino' : (sexChar === 'H' ? 'Masculino' : 'No especificado');
+        let category = 'Libre / Masters';
+        if (age <= 8) category = 'U8';
+        else if (age <= 10) category = 'U10';
+        else if (age <= 12) category = 'U12';
+        else if (age <= 14) category = 'U14';
+        else if (age <= 16) category = 'U16';
+        else if (age <= 18) category = 'U18';
+        return { birthDate, age, sex, category };
+      }
+
+      function compressImageFile(file, maxDim, quality, callback) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            try {
+              callback(canvas.toDataURL('image/jpeg', quality || 0.78));
+            } catch (e) {
+              callback(ev.target.result);
+            }
+          };
+          img.onerror = function() { callback(ev.target.result); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function buildWhatsAppUrl(phone, text) {
+        const clean = String(phone || '').replace(/[^\d]/g, '');
+        return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
+      }
+
+      function downloadBlob(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Generador determinístico de código QR visual SVG basado en matrícula
+      function renderSimpleQRSVG(codeText) {
+        const str = String(codeText || 'TOR-001');
+        let seed = 0;
+        for (let i = 0; i < str.length; i++) seed = ((seed << 5) - seed) + str.charCodeAt(i);
+        const size = 15;
+        let rects = '';
+        const isFinder = (r, c) => (
+          (r < 5 && c < 5) ||
+          (r < 5 && c >= size - 5) ||
+          (r >= size - 5 && c < 5)
+        );
+        const drawFinder = (ox, oy) => `
+          <rect x="${ox}" y="${oy}" width="5" height="5" fill="#0f172a"/>
+          <rect x="${ox + 1}" y="${oy + 1}" width="3" height="3" fill="#ffffff"/>
+          <rect x="${ox + 2}" y="${oy + 2}" width="1" height="1" fill="#552583"/>
+        `;
+        rects += drawFinder(0, 0) + drawFinder(size - 5, 0) + drawFinder(0, size - 5);
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (isFinder(r, c)) continue;
+            seed = (seed * 1664525 + 1013904223) & 0xffffffff;
+            if ((seed >>> 24) % 2 === 0) {
+              rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0f172a"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="-1 -1 ${size + 2} ${size + 2}" width="64" height="64" style="background:#fff;border:1px solid #cbd5e1;border-radius:6px;display:block;">${rects}</svg>`;
+      }
+
+      // =========================================================================
+      // LOGOTIPO OFICIAL SIN DISTORSIÓN Y DETECCIÓN AUTOMÁTICA EN VERCEL
+      // =========================================================================
+      function renderLogoVisual(heightPx) {
+        const h = heightPx || 44;
+        if (state.db.logoDataUrl) {
+          return `
+            <span class="logo-img-wrap" style="height:${h}px;">
+              <img src="${state.db.logoDataUrl}" alt="Toros de Tequisquiapan" style="height:${h}px;width:auto;object-fit:contain;" />
+            </span>
+          `;
+        }
+        const scale = Math.max(0.75, h / 44);
+        return `
+          <div class="typographic-emblem" style="transform:scale(${scale});transform-origin:left center;">
+            <span class="emblem-top">TOROS</span>
+            <span class="emblem-bottom">TEQUISQUIAPAN</span>
+          </div>
+        `;
+      }
+
+      function removeOuterBlackBackground(imgEl, callback) {
+        try {
+          const maxDim = 420;
+          const scale = Math.min(1, maxDim / Math.max(imgEl.width, imgEl.height));
+          const w = Math.max(1, Math.round(imgEl.width * scale));
+          const h = Math.max(1, Math.round(imgEl.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(imgEl, 0, 0, w, h);
+
+          if (!state.db.config.removeBlackBg) {
+            callback(canvas.toDataURL('image/png'));
+            return;
+          }
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+          const visited = new Uint8Array(w * h);
+          const queue = [];
+
+          const isDark = (idx) => {
+            const p = idx * 4;
+            return data[p + 3] > 0 && data[p] < 28 && data[p + 1] < 28 && data[p + 2] < 28;
+          };
+
+          const enqueue = (x, y) => {
+            if (x < 0 || y < 0 || x >= w || y >= h) return;
+            const idx = y * w + x;
+            if (!visited[idx] && isDark(idx)) {
+              visited[idx] = 1;
+              queue.push(idx);
+            }
+          };
+
+          for (let x = 0; x < w; x++) { enqueue(x, 0); enqueue(x, h - 1); }
+          for (let y = 0; y < h; y++) { enqueue(0, y); enqueue(w - 1, y); }
+
+          let head = 0;
+          while (head < queue.length) {
+            const idx = queue[head++];
+            data[idx * 4 + 3] = 0;
+            const x = idx % w;
+            const y = Math.floor(idx / w);
+            enqueue(x + 1, y);
+            enqueue(x - 1, y);
+            enqueue(x, y + 1);
+            enqueue(x, y - 1);
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          callback(canvas.toDataURL('image/png'));
+        } catch (e) {
+          callback(imgEl.src);
+        }
+      }
+
+      function updateHeaderLogoAndPWA() {
+        const slot = document.getElementById('header-logo-slot');
+        if (slot) slot.innerHTML = renderLogoVisual(44);
+        if (state.db.logoDataUrl) {
+          const fav = document.getElementById('dynamic-favicon');
+          if (fav) fav.href = state.db.logoDataUrl;
+        }
+        try {
+          const manifest = {
+            name: state.db.config.academyName || 'Toros Academy Pro',
+            short_name: 'Toros Academy',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#0c0c10',
+            theme_color: '#552583',
+            icons: state.db.logoDataUrl ? [{ src: state.db.logoDataUrl, sizes: '512x512', type: 'image/png' }] : []
+          };
+          const link = document.getElementById('dynamic-manifest');
+          if (link) {
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            link.href = URL.createObjectURL(blob);
+          }
+        } catch (e) {}
+      }
+
+      function autoDetectBundledLogo() {
+        if (state.db.logoDataUrl) return;
+        const candidates = ['./logo-toros.jpg', './logo-toros.png'];
+        const tryNext = (idx) => {
+          if (idx >= candidates.length) return;
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = function() {
+            removeOuterBlackBackground(img, (cleanDataUrl) => {
+              state.db.logoDataUrl = cleanDataUrl;
+              saveState(false);
+              updateHeaderLogoAndPWA();
+              renderAll();
+            });
+          };
+          img.onerror = function() { tryNext(idx + 1); };
+          img.src = candidates[idx];
+        };
+        tryNext(0);
+      }
+
+      window.triggerLogoUpload = function() {
+        const inp = document.getElementById('global-logo-input');
+        if (inp) inp.click();
+      };
+
+      window.handleLogoFile = function(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            removeOuterBlackBackground(img, (cleanDataUrl) => {
+              state.db.logoDataUrl = cleanDataUrl;
+              saveState();
+              updateHeaderLogoAndPWA();
+              renderAll();
+              showToast('Escudo oficial cargado sin distorsiones');
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+      };
+
+      // =========================================================================
+      // PERSISTENCIA LOCAL Y SINCRONIZACIÓN NATIVA CON FIREBASE REALTIME DB
+      // =========================================================================
+      function loadState() {
+        try {
+          const rawFb = SafeStorage.get(FB_CONFIG_KEY);
+          if (rawFb) {
+            state.fb = Object.assign(getDefaultFirebaseCfg(), JSON.parse(rawFb));
+          }
+        } catch (e) {}
+
+        try {
+          const raw = SafeStorage.get(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.players)) {
+              state.db = Object.assign(getDefaultDB(), parsed);
+              state.db.config = Object.assign(getDefaultConfig(), parsed.config || {});
+              if (!Array.isArray(state.db.expenses)) state.db.expenses = [];
+              if (!Array.isArray(state.db.payments)) state.db.payments = [];
+              if (!Array.isArray(state.db.sessions)) state.db.sessions = [];
+              if (!Array.isArray(state.db.notices)) state.db.notices = [];
+              if (!state.db.attendance || typeof state.db.attendance !== 'object') state.db.attendance = {};
+            }
+          }
+        } catch (e) {}
+
+        if (state.db.players.length > 0) {
+          state.parentPlayerId = state.db.players[0].id;
+          state.reglamentoPlayerId = state.db.players[0].id;
+        }
+      }
+
+      function saveFbConfig() {
+        SafeStorage.set(JSON.stringify(state.fb), FB_CONFIG_KEY);
+      }
+
+      function getFirebaseEndpoint() {
+        let base = String(state.fb.dbUrl || '').trim().replace(/\/+$/, '');
+        if (!base) return '';
+        const node = String(state.fb.nodePath || 'torosAcademyPro').trim().replace(/^\/+|\/+$/g, '');
+        const auth = String(state.fb.authToken || '').trim();
+        return `${base}/${node}.json${auth ? '?auth=' + encodeURIComponent(auth) : ''}`;
+      }
+
+      function updateStatusPill(mode, text) {
+        const pill = document.getElementById('status-pill');
+        if (!pill) return;
+        pill.className = 'badge ' + (mode === 'cloud' ? 'badge-green' : (mode === 'error' ? 'badge-red' : 'badge-amber'));
+        pill.textContent = text;
+      }
+
+      function saveState(pushCloud = true) {
+        state.db.updatedAt = Date.now();
+        SafeStorage.set(JSON.stringify(state.db), STORAGE_KEY);
+        if (pushCloud && state.fb.connected && state.fb.dbUrl) {
+          pushToFirebase(true);
+        }
+      }
+
+      async function pushToFirebase(silent = false) {
+        const url = getFirebaseEndpoint();
+        if (!url) return false;
+        try {
+          const res = await fetch(url, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state.db)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          updateStatusPill('cloud', '● Firebase Activo');
+          if (!silent) showToast('Datos subidos a Firebase Realtime Database');
+          return true;
+        } catch (e) {
+          updateStatusPill('error', '● Error Sync');
+          if (!silent) showToast('Error al subir a Firebase: ' + e.message);
+          return false;
+        }
+      }
+
+      async function pullFromFirebase(silent = false) {
+        const url = getFirebaseEndpoint();
+        if (!url) return false;
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.players)) {
+            if (!silent || (remote.updatedAt && remote.updatedAt > (state.db.updatedAt || 0))) {
+              state.db = Object.assign(getDefaultDB(), remote);
+              state.db.config = Object.assign(getDefaultConfig(), remote.config || {});
+              SafeStorage.set(JSON.stringify(state.db), STORAGE_KEY);
+              updateHeaderLogoAndPWA();
+              renderAll();
+              if (!silent) showToast('Datos descargados desde Firebase');
+            }
+          } else if (!silent) {
+            showToast('Nodo vacío en Firebase. Puedes subir tus datos locales.');
+          }
+          updateStatusPill('cloud', '● Firebase Activo');
+          return true;
+        } catch (e) {
+          updateStatusPill('error', '● Error Sync');
+          if (!silent) showToast('Error al conectar con Firebase: ' + e.message);
+          return false;
+        }
+      }
+
+      function startAutoSyncLoop() {
+        if (syncIntervalId) clearInterval(syncIntervalId);
+        if (state.fb.connected && state.fb.autoSync && state.fb.dbUrl) {
+          updateStatusPill('cloud', '● Firebase Activo');
+          syncIntervalId = setInterval(() => {
+            pullFromFirebase(true);
+          }, 6000);
+        } else {
+          updateStatusPill('local', '● Modo Local');
+        }
+      }
+
+      window.syncNow = async function() {
+        if (!state.fb.dbUrl) {
+          showToast('Configura tu URL de Firebase en la pestaña Config. y Firebase');
+          if (state.role === 'admin') setTab('config');
+          return;
+        }
+        await pullFromFirebase(false);
+      };
+
+      // =========================================================================
+      // PWA INSTALL & PARÁMETROS URL (MODO PADRES DIRECTO)
+      // =========================================================================
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      window.handleInstallClick = function() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.finally(() => { deferredInstallPrompt = null; });
+          return;
+        }
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 class="section-title" style="font-size:20px;">Instalar Toros Academy Pro</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);">
+              Esta app funciona como aplicación nativa (PWA) en Android, iPhone, iPad y computadoras:
+            </p>
+            <div class="grid-2">
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;font-size:12.5px;">
+                <strong style="color:var(--toro-accent);">Android / Chrome / Edge</strong>
+                <p style="margin-top:6px;color:#cbd5e1;">Toca el menú <strong>⋮</strong> en la esquina superior derecha y selecciona <strong>"Agregar a la pantalla principal"</strong> o <strong>"Instalar aplicación"</strong>.</p>
+              </div>
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;font-size:12.5px;">
+                <strong style="color:var(--toro-accent);">iPhone / iPad (Safari)</strong>
+                <p style="margin-top:6px;color:#cbd5e1;">Toca el botón <strong>Compartir (□↑)</strong> en la barra inferior y elige <strong>"Agregar a inicio"</strong>.</p>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Entendido</button>
+            </div>
+          </div>
+        `);
+      };
+
+      function applyUrlParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const modo = params.get('modo');
+          const mat = params.get('m');
+          if (mat && state.db.players.some(p => p.id.toUpperCase() === mat.toUpperCase())) {
+            const found = state.db.players.find(p => p.id.toUpperCase() === mat.toUpperCase());
+            state.parentPlayerId = found.id;
+            state.reglamentoPlayerId = found.id;
+          }
+          if (modo === 'padres') {
+            state.lockedParentMode = true;
+            state.role = 'parent';
+            state.tab = 'parent';
+            const sw = document.getElementById('role-switcher-box');
+            if (sw) sw.style.display = 'none';
+          }
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // NAVEGACIÓN Y ROLES (CON BLOQUEO OPCIONAL POR PIN)
+      // =========================================================================
+      const ROLE_TABS = {
+        admin: [
+          { id: 'dashboard', label: 'Inicio', icon: '🏠' },
+          { id: 'players', label: 'Jugadores', icon: '🏈' },
+          { id: 'payments', label: 'Tesorería y Egresos', icon: '💳' },
+          { id: 'coach', label: 'Asistencia y Cancha', icon: '⏱️' },
+          { id: 'reglamento', label: 'Reglamento', icon: '📜' },
+          { id: 'parent', label: 'Portal Padres', icon: '👨‍👩‍👧' },
+          { id: 'config', label: 'Config. y Firebase', icon: '⚙️' }
+        ],
+        coach: [
+          { id: 'coach', label: 'Asistencia y Cancha', icon: '⏱️' },
+          { id: 'players', label: 'Roster', icon: '🏈' },
+          { id: 'reglamento', label: 'Reglamento', icon: '📜' }
+        ],
+        parent: [
+          { id: 'parent', label: 'Mi Portal', icon: '👨‍👩‍👧' },
+          { id: 'reglamento', label: 'Reglamento', icon: '📜' }
+        ]
+      };
+
+      function applyRoleSwitch(newRole) {
+        state.role = newRole;
+        const allowed = ROLE_TABS[newRole] || ROLE_TABS.admin;
+        if (!allowed.some(t => t.id === state.tab)) {
+          state.tab = allowed[0].id;
+        }
+        renderAll();
+      }
+
+      window.setRole = function(newRole) {
+        if (state.lockedParentMode && newRole !== 'parent') return;
+        if (state.db.config.requirePin && newRole !== 'parent' && newRole !== state.role) {
+          const expected = newRole === 'admin' ? state.db.config.adminPin : state.db.config.coachPin;
+          openModal(`
+            <form onsubmit="verifyRolePin(event, '${newRole}', '${escapeHTML(expected)}')" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 class="section-title" style="font-size:20px;">Acceso Protegido (${newRole === 'admin' ? 'Dirección' : 'Coach'})</h3>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+              </div>
+              <div>
+                <label class="label">Ingresa el PIN de seguridad</label>
+                <input type="password" inputmode="numeric" name="pin" class="input" required autofocus placeholder="••••" />
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Desbloquear</button>
+              </div>
+            </form>
+          `);
+          return;
+        }
+        applyRoleSwitch(newRole);
+      };
+
+      window.verifyRolePin = function(e, newRole, expected) {
+        e.preventDefault();
+        const val = String(new FormData(e.target).get('pin') || '').trim();
+        if (val === expected) {
+          closeModal();
+          applyRoleSwitch(newRole);
+          showToast('Acceso concedido');
+        } else {
+          showToast('PIN incorrecto');
+        }
+      };
+
+      window.setTab = function(tabId) {
+        state.tab = tabId;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      function renderNavigation() {
+        ['admin', 'coach', 'parent'].forEach(r => {
+          const btn = document.getElementById('role-' + r);
+          if (btn) btn.classList.toggle('active', state.role === r);
+        });
+
+        const tabs = ROLE_TABS[state.role] || ROLE_TABS.admin;
+        const nav = document.getElementById('top-nav');
+        if (nav) {
+          nav.innerHTML = tabs.map(t => `
+            <button type="button" class="nav-btn ${state.tab === t.id ? 'active' : ''}" onclick="setTab('${t.id}')">
+              ${t.icon} ${t.label}
+            </button>
+          `).join('');
+        }
+
+        const dock = document.getElementById('mobile-dock');
+        if (dock) {
+          const dockTabs = tabs.slice(0, 5);
+          dock.innerHTML = dockTabs.map(t => `
+            <button type="button" class="dock-btn ${state.tab === t.id ? 'active' : ''}" onclick="setTab('${t.id}')">
+              <span class="dock-icon">${t.icon}</span>
+              <span>${t.label.split(' ')[0]}</span>
+            </button>
+          `).join('');
+        }
+      }
+
+      // =========================================================================
+      // MÓDULO 1: DASHBOARD EJECUTIVO
+      // =========================================================================
+      function renderDashboard() {
+        const players = state.db.players;
+        const totalIn = state.db.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+        const totalOut = state.db.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        const net = totalIn - totalOut;
+        const paidCount = players.filter(p => p.paymentStatus === 'al_corriente').length;
+        const debtCount = players.filter(p => p.paymentStatus === 'adeudo').length;
+        const todayAtt = state.db.attendance[state.attendanceDate] || {};
+        const presentToday = Object.values(todayAtt).filter(v => v === 'presente' || v === 'retardo').length;
+
+        return `
+          <div class="hero-banner">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              ${renderLogoVisual(64)}
+              <div>
+                <div class="section-kicker">Panel de Dirección • Temporada 2026</div>
+                <h2 class="section-title">${escapeHTML(state.db.config.academyName)}</h2>
+                <p style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">
+                  ${escapeHTML(state.db.config.generalManagerName)} (${escapeHTML(state.db.config.generalManagerRole)}) •
+                  ${escapeHTML(state.db.config.headCoachName)} (${escapeHTML(state.db.config.headCoachRole)})
+                </p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="openPlayerModal()">+ Nuevo Jugador</button>
+              <button type="button" class="btn btn-success" onclick="openPaymentModal()">+ Registrar Pago</button>
+              <button type="button" class="btn btn-danger" onclick="openExpenseModal()">- Registrar Egreso</button>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="card">
+              <div class="kpi-label">Jugadores Activos</div>
+              <div class="kpi-value">${players.length}</div>
+              <div class="kpi-sub">${paidCount} al corriente • <span style="color:#fca5a5;">${debtCount} con adeudo</span></div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Ingresos Totales</div>
+              <div class="kpi-value" style="color:var(--success);">${formatMXN(totalIn)}</div>
+              <div class="kpi-sub">${state.db.payments.length} cobro(s) registrado(s)</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Egresos Operativos</div>
+              <div class="kpi-value" style="color:var(--danger);">${formatMXN(totalOut)}</div>
+              <div class="kpi-sub">${state.db.expenses.length} gasto(s) registrado(s)</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Balance Neto</div>
+              <div class="kpi-value" style="color:${net >= 0 ? '#4ade80' : '#f87171'};">${formatMXN(net)}</div>
+              <div class="kpi-sub">Asistencia hoy: ${presentToday}/${players.length}</div>
+            </div>
+          </div>
+
+          <div class="grid-main-side">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                <div class="card-title" style="margin-bottom:0;">Avisos Oficiales para Padres y Jugadores</div>
+                <button type="button" class="btn btn-primary btn-xs" onclick="openNoticeModal()">+ Publicar Aviso</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${state.db.notices.length === 0 ? '<p style="font-size:13px;color:var(--text-muted);">No hay avisos publicados.</p>' : state.db.notices.slice().reverse().map(n => `
+                  <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                      <div>
+                        <span class="badge badge-purple" style="margin-bottom:4px;">${escapeHTML(n.date)}</span>
+                        <div style="font-weight:700;font-size:14px;">${escapeHTML(n.title)}</div>
+                        <p style="font-size:12.5px;color:#cbd5e1;margin-top:4px;">${escapeHTML(n.body)}</p>
+                      </div>
+                      <button type="button" class="btn btn-danger btn-xs" onclick="deleteNotice('${n.id}')">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Reportes y Respaldo de Datos</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openExpenseReportModal()">📊 Reporte Detallado de Egresos</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="exportPlayersCSV()">Exportar Roster (CSV)</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="exportPaymentsCSV()">Exportar Pagos (CSV)</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="exportExpensesCSV()">Exportar Egresos (CSV)</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="exportBackupJSON()">Exportar Respaldo Completo (JSON)</button>
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                  Importar Respaldo JSON
+                  <input type="file" accept="application/json" onchange="importBackupJSON(event)" style="display:none" />
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      window.openNoticeModal = function() {
+        openModal(`
+          <form onsubmit="submitNoticeForm(event)" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 class="section-title" style="font-size:20px;">Publicar Aviso Oficial</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div>
+              <label class="label">Título del Aviso *</label>
+              <input type="text" name="title" class="input" required placeholder="Ej. Cambio de horario por lluvia" />
+            </div>
+            <div>
+              <label class="label">Mensaje *</label>
+              <textarea name="body" class="textarea" required placeholder="Detalles para padres y jugadores..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Publicar</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.submitNoticeForm = function(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.db.notices.push({
+          id: 'AV-' + Date.now(),
+          date: new Date().toISOString().split('T')[0],
+          title: String(fd.get('title') || '').trim(),
+          body: String(fd.get('body') || '').trim()
+        });
+        saveState();
+        closeModal();
+        showToast('Aviso publicado en el Portal Padres');
+        renderAll();
+      };
+
+      window.deleteNotice = function(id) {
+        state.db.notices = state.db.notices.filter(n => n.id !== id);
+        saveState();
+        renderAll();
+      };
+
+      // =========================================================================
+      // MÓDULO 2: JUGADORES, EXPEDIENTES, CREDENCIAL OFICIAL Y CARTA PAPÁS
+      // =========================================================================
+      function getPaymentBadge(status) {
+        if (status === 'al_corriente') return '<span class="badge badge-green">Al corriente</span>';
+        if (status === 'por_vencer') return '<span class="badge badge-amber">Próximo a vencer</span>';
+        return '<span class="badge badge-red">Adeudo</span>';
+      }
+
+      function renderPlayers() {
+        const q = state.searchQuery.toLowerCase().trim();
+        const cats = ['ALL', 'U8', 'U10', 'U12', 'U14', 'U16', 'U18', 'Libre / Masters'];
+        const list = state.db.players.filter(p => {
+          if (state.categoryFilter !== 'ALL' && p.category !== state.categoryFilter) return false;
+          if (q && !(p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || (p.curp || '').toLowerCase().includes(q) || String(p.jersey).includes(q))) return false;
+          return true;
+        });
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+              <div class="section-kicker">Módulo 2 • Expedientes, CURP, Foto e ID</div>
+              <h2 class="section-title">Roster y Expedientes de Jugadores (${list.length})</h2>
+            </div>
+            ${state.role === 'admin' ? `<button type="button" class="btn btn-primary" onclick="openPlayerModal()">+ Registrar Jugador</button>` : ''}
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="grid-2">
+              <div>
+                <label class="label">Buscar por Nombre, Matrícula, CURP o Jersey</label>
+                <input type="text" class="input" value="${escapeHTML(state.searchQuery)}" oninput="state.searchQuery = this.value; renderAll();" placeholder="Ej. Mateo, TOR-001, #12..." />
+              </div>
+              <div>
+                <label class="label">Filtrar por Categoría</label>
+                <select class="select" onchange="state.categoryFilter = this.value; renderAll();">
+                  ${cats.map(c => `<option value="${c}" ${state.categoryFilter === c ? 'selected' : ''}>${c === 'ALL' ? 'Todas las categorías' : c}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jugador</th>
+                    <th>Cat. / Jersey</th>
+                    <th>Uniforme TAT</th>
+                    <th>Docs / Firma</th>
+                    <th>Pago</th>
+                    <th>Documentos y Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${list.length === 0 ? '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">No se encontraron jugadores.</td></tr>' : list.map(p => `
+                    <tr>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                          <img src="${p.photo || generateDemoAvatar(p.name.slice(0,2).toUpperCase(), p.jersey, '#552583')}" alt="" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid var(--toro-accent);" />
+                          <div>
+                            <strong>${escapeHTML(p.name)}</strong>
+                            <div style="font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono);">${escapeHTML(p.id)} • ${escapeHTML(p.curp)}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <span class="badge badge-purple">${escapeHTML(p.category)}</span>
+                        <span style="font-weight:700;margin-left:4px;">#${escapeHTML(p.jersey)}</span>
+                        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHTML(p.position)}</div>
+                      </td>
+                      <td>
+                        <strong>Talla ${escapeHTML(p.tatSize || 'M')}</strong>
+                        <div style="margin-top:3px;">
+                          <span class="badge ${p.tatStatus === 'Entregado' ? 'badge-green' : (p.tatStatus === 'Pedido' ? 'badge-amber' : 'badge-red')}">${escapeHTML(p.tatStatus || 'Pendiente')}</span>
+                        </div>
+                      </td>
+                      <td>
+                        <div style="display:flex;flex-direction:column;gap:3px;font-size:11px;">
+                          <span>${p.photo ? '✅ Foto' : '❌ Foto'} • ${p.idDocument ? `<a href="javascript:void(0)" onclick="openIDViewerModal('${p.id}')" style="color:#c084fc;">✅ Ver ID</a>` : '❌ Sin ID'}</span>
+                          <span>${p.reglamentoSignature ? '✍️ Reglamento firmado' : '⏳ Sin firma reglamento'}</span>
+                        </div>
+                      </td>
+                      <td>${getPaymentBadge(p.paymentStatus)}</td>
+                      <td>
+                        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                          <button type="button" class="btn btn-primary btn-xs" onclick="openCredentialModal('${p.id}')">Credencial</button>
+                          <button type="button" class="btn btn-secondary btn-xs" onclick="openAcceptanceLetterModal('${p.id}')">Carta Papás</button>
+                          ${state.role === 'admin' ? `
+                            <button type="button" class="btn btn-secondary btn-xs" onclick="openPlayerModal('${p.id}')">Editar</button>
+                            <button type="button" class="btn btn-danger btn-xs" onclick="confirmDeletePlayer('${p.id}')">✕</button>
+                          ` : ''}
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      window.openIDViewerModal = function(playerId) {
+        const p = state.db.players.find(x => x.id === playerId);
+        if (!p || !p.idDocument) return;
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 class="section-title" style="font-size:19px;">Identificación — ${escapeHTML(p.name)}</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <img src="${p.idDocument}" alt="Identificación" style="width:100%;max-height:65vh;object-fit:contain;border-radius:10px;border:1px solid var(--border-color);background:#000;" />
+          </div>
+        `);
+      };
+
+      window.openPlayerModal = function(playerId) {
+        const p = playerId ? state.db.players.find(x => x.id === playerId) : null;
+        state.formMedia.photo = p ? (p.photo || '') : '';
+        state.formMedia.idDocument = p ? (p.idDocument || '') : '';
+        const sizes = ['YXS', 'YS', 'YM', 'YL', 'YXL', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
+        const tatStatuses = ['Pendiente', 'Pedido', 'Entregado'];
+        const cats = ['U8', 'U10', 'U12', 'U14', 'U16', 'U18', 'Libre / Masters'];
+
+        openModal(`
+          <form onsubmit="submitPlayerForm(event, '${p ? p.id : ''}')" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
+              <h3 class="section-title" style="font-size:20px;">${p ? 'Editar Expediente: ' + escapeHTML(p.id) : 'Registrar Nuevo Jugador'}</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="label">Nombre Completo del Jugador *</label>
+                <input type="text" name="name" class="input" required value="${p ? escapeHTML(p.name) : ''}" placeholder="Nombre y apellidos" />
+              </div>
+              <div>
+                <label class="label">CURP (Calcula categoría automático) *</label>
+                <input type="text" name="curp" id="form-curp-input" class="input" required maxlength="18" value="${p ? escapeHTML(p.curp) : ''}" oninput="onCurpInputChange(this.value)" style="text-transform:uppercase;font-family:var(--font-mono);" placeholder="18 caracteres" />
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div>
+                <label class="label">Categoría</label>
+                <select name="category" id="form-cat-select" class="select">
+                  ${cats.map(c => `<option value="${c}" ${p && p.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="label">Número de Jersey *</label>
+                <input type="text" name="jersey" class="input" required value="${p ? escapeHTML(p.jersey) : ''}" placeholder="Ej. 12" />
+              </div>
+              <div>
+                <label class="label">Posición</label>
+                <input type="text" name="position" class="input" value="${p ? escapeHTML(p.position) : ''}" placeholder="QB / WR / DB" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
+                <label class="label">Fotografía del Jugador *</label>
+                <input type="file" accept="image/*" onchange="handlePlayerMediaUpload(event, 'photo')" class="input" style="padding:6px;" />
+                <div id="preview-photo-box" style="margin-top:8px;text-align:center;">
+                  ${state.formMedia.photo ? `<img src="${state.formMedia.photo}" style="height:84px;border-radius:8px;object-fit:cover;border:1px solid var(--toro-accent);" />` : '<span style="font-size:11px;color:var(--text-muted);">Sin foto cargada</span>'}
+                </div>
+              </div>
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
+                <label class="label">Credencial / Identificación Oficial o Escolar *</label>
+                <input type="file" accept="image/*" onchange="handlePlayerMediaUpload(event, 'idDocument')" class="input" style="padding:6px;" />
+                <div id="preview-id-box" style="margin-top:8px;text-align:center;">
+                  ${state.formMedia.idDocument ? `<img src="${state.formMedia.idDocument}" style="height:84px;border-radius:8px;object-fit:contain;border:1px solid var(--toro-accent);" />` : '<span style="font-size:11px;color:var(--text-muted);">Sin identificación cargada</span>'}
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div>
+                <label class="label">Talla Uniforme TAT</label>
+                <select name="tatSize" class="select">
+                  ${sizes.map(s => `<option value="${s}" ${p && p.tatSize === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="label">Estatus Uniforme TAT</label>
+                <select name="tatStatus" class="select">
+                  ${tatStatuses.map(s => `<option value="${s}" ${p && p.tatStatus === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="label">Mensualidad (MXN)</label>
+                <input type="number" name="monthlyFee" class="input" value="${p ? p.monthlyFee : state.db.config.monthlyFee}" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="label">Nombre del Padre / Tutor *</label>
+                <input type="text" name="tutorName" class="input" required value="${p ? escapeHTML(p.tutorName) : ''}" />
+              </div>
+              <div>
+                <label class="label">WhatsApp del Tutor (con lada, ej. 52414...)</label>
+                <input type="text" name="tutorPhone" class="input" value="${p ? escapeHTML(p.tutorPhone) : ''}" placeholder="524141234567" />
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div>
+                <label class="label">Tipo de Sangre</label>
+                <input type="text" name="bloodType" class="input" value="${p ? escapeHTML(p.bloodType) : 'O+'}" />
+              </div>
+              <div>
+                <label class="label">Alergias / Notas Médicas</label>
+                <input type="text" name="allergies" class="input" value="${p ? escapeHTML(p.allergies) : 'Ninguna'}" />
+              </div>
+              <div>
+                <label class="label">Contacto de Emergencia</label>
+                <input type="text" name="emergencyContact" class="input" value="${p ? escapeHTML(p.emergencyContact) : ''}" />
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">${p ? 'Guardar Cambios' : 'Registrar Jugador'}</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.onCurpInputChange = function(val) {
+        const parsed = parseCURP(val);
+        if (!parsed) return;
+        const sel = document.getElementById('form-cat-select');
+        if (sel) sel.value = parsed.category;
+      };
+
+      window.handlePlayerMediaUpload = function(event, field) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        compressImageFile(file, field === 'photo' ? 320 : 640, 0.78, (dataUrl) => {
+          state.formMedia[field] = dataUrl;
+          const box = document.getElementById(field === 'photo' ? 'preview-photo-box' : 'preview-id-box');
+          if (box) {
+            box.innerHTML = `<img src="${dataUrl}" style="height:84px;border-radius:8px;object-fit:${field === 'photo' ? 'cover' : 'contain'};border:1px solid var(--toro-accent);" />`;
+          }
+        });
+      };
+
+      window.submitPlayerForm = function(e, existingId) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const curp = String(fd.get('curp') || '').toUpperCase().trim();
+        const parsed = parseCURP(curp) || { birthDate: '', age: 0, sex: 'No especificado', category: fd.get('category') };
+        const name = String(fd.get('name') || '').trim();
+        const jersey = String(fd.get('jersey') || '').trim();
+
+        const baseObj = {
+          name,
+          curp,
+          birthDate: parsed.birthDate,
+          age: parsed.age,
+          sex: parsed.sex,
+          category: fd.get('category') || parsed.category,
+          jersey,
+          position: String(fd.get('position') || '').trim() || 'Utility',
+          tatSize: fd.get('tatSize') || 'M',
+          tatStatus: fd.get('tatStatus') || 'Pendiente',
+          photo: state.formMedia.photo || generateDemoAvatar(name.slice(0, 2).toUpperCase(), jersey, '#552583'),
+          idDocument: state.formMedia.idDocument || '',
+          tutorName: String(fd.get('tutorName') || '').trim(),
+          tutorPhone: String(fd.get('tutorPhone') || '').trim(),
+          bloodType: String(fd.get('bloodType') || 'O+').trim(),
+          allergies: String(fd.get('allergies') || 'Ninguna').trim(),
+          emergencyContact: String(fd.get('emergencyContact') || '').trim(),
+          monthlyFee: Number(fd.get('monthlyFee')) || state.db.config.monthlyFee
+        };
+
+        if (existingId) {
+          const idx = state.db.players.findIndex(x => x.id === existingId);
+          if (idx >= 0) {
+            state.db.players[idx] = Object.assign({}, state.db.players[idx], baseObj);
+            showToast('Expediente actualizado: ' + existingId);
+          }
+        } else {
+          let num = state.db.players.length + 1;
+          while (state.db.players.some(x => x.id === `TOR-${String(num).padStart(3, '0')}`)) num++;
+          const newId = `TOR-${String(num).padStart(3, '0')}`;
+          state.db.players.push(Object.assign({
+            id: newId,
+            paymentStatus: 'por_vencer',
+            dueDate: new Date().toISOString().split('T')[0],
+            reglamentoSignature: '',
+            reglamentoSigner: '',
+            reglamentoSignedAt: '',
+            metrics: { fortyYard: 0, proAgility: 0, verticalJump: 0, lCone: 0 }
+          }, baseObj));
+          showToast('Jugador registrado: ' + newId);
+        }
+        saveState();
+        closeModal();
+        renderAll();
+      };
+
+      window.confirmDeletePlayer = function(id) {
+        const p = state.db.players.find(x => x.id === id);
+        if (!p) return;
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <h3 class="section-title" style="font-size:20px;color:#fca5a5;">Eliminar Jugador</h3>
+            <p style="font-size:13px;">¿Deseas eliminar el expediente de <strong>${escapeHTML(p.name)}</strong> (${escapeHTML(p.id)})?</p>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+              <button type="button" class="btn btn-danger" onclick="deletePlayerNow('${p.id}')">Sí, Eliminar</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.deletePlayerNow = function(id) {
+        state.db.players = state.db.players.filter(x => x.id !== id);
+        saveState();
+        closeModal();
+        showToast('Jugador eliminado');
+        renderAll();
+      };
+
+      // CREDENCIAL OFICIAL DEL EQUIPO (IMPRIMIBLE / PDF CON DOBLE FIRMA + QR)
+      window.openCredentialModal = function(playerId) {
+        const p = state.db.players.find(x => x.id === playerId);
+        if (!p) return;
+        const cfg = state.db.config;
+
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+            <div class="no-print" style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-kicker">Credencial Oficial del Equipo • Lista para Imprimir</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+
+            <div id="printable-area" style="width:360px;max-width:100%;background:#ffffff;color:#0f172a;border:3px solid #552583;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,0.45);">
+              <div style="background:linear-gradient(135deg,#552583,#2d104a);color:#ffffff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                ${renderLogoVisual(52)}
+                <div style="text-align:right;">
+                  <div style="font-family:var(--font-display);font-size:18px;letter-spacing:0.8px;line-height:1;">TOROS TEQUISQUIAPAN</div>
+                  <div style="font-size:9.5px;color:#e9d5ff;font-weight:700;margin-top:3px;">CREDENCIAL OFICIAL • 2026</div>
+                </div>
+              </div>
+
+              <div style="padding:16px;text-align:center;">
+                <img src="${p.photo || generateDemoAvatar(p.name.slice(0,2).toUpperCase(), p.jersey, '#552583')}" alt="${escapeHTML(p.name)}" style="width:112px;height:112px;border-radius:14px;object-fit:cover;border:3px solid #552583;margin:0 auto 10px auto;display:block;" />
+                <div style="font-family:var(--font-display);font-size:21px;line-height:1.1;text-transform:uppercase;color:#0f172a;">${escapeHTML(p.name)}</div>
+                <div style="display:inline-flex;gap:6px;margin-top:8px;">
+                  <span style="background:#552583;color:#ffffff;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">CATEGORÍA ${escapeHTML(p.category)}</span>
+                  <span style="background:#f3e8ff;color:#552583;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;">JERSEY #${escapeHTML(p.jersey)}</span>
+                </div>
+
+                <div style="margin-top:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;text-align:left;font-size:11px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <div><span style="color:#64748b;">MATRÍCULA:</span><br/><strong style="font-family:var(--font-mono);">${escapeHTML(p.id)}</strong></div>
+                    <div><span style="color:#64748b;">SANGRE:</span><br/><strong style="color:#dc2626;">${escapeHTML(p.bloodType)}</strong></div>
+                    <div style="grid-column:1 / -1;"><span style="color:#64748b;">CURP:</span> <strong style="font-family:var(--font-mono);font-size:10px;">${escapeHTML(p.curp)}</strong></div>
+                    <div style="grid-column:1 / -1;"><span style="color:#64748b;">EMERGENCIA:</span> <strong>${escapeHTML(p.emergencyContact)}</strong></div>
+                  </div>
+                  <div style="text-align:center;">
+                    ${renderSimpleQRSVG(p.id)}
+                    <div style="font-size:8px;color:#552583;font-weight:700;margin-top:2px;">ID CHECK-IN</div>
+                  </div>
+                </div>
+
+                <!-- Doble Firma Oficial -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;font-size:9px;text-align:center;">
+                  <div>
+                    <div style="border-top:1px solid #0f172a;padding-top:4px;margin-top:18px;">
+                      <strong>${escapeHTML(cfg.generalManagerName)}</strong><br/>
+                      <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.generalManagerRole)}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="border-top:1px solid #0f172a;padding-top:4px;margin-top:18px;">
+                      <strong>${escapeHTML(cfg.headCoachName)}</strong><br/>
+                      <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.headCoachRole)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+            </div>
+          </div>
+        `);
+      };
+
+      // CARTA DE ACEPTACIÓN PARA PADRES DE FAMILIA (CON DOBLE FIRMA OFICIAL)
+      window.openAcceptanceLetterModal = function(playerId) {
+        const p = state.db.players.find(x => x.id === playerId);
+        if (!p) return;
+        const cfg = state.db.config;
+
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-kicker">Carta de Aceptación y Bienvenida • Padres de Familia</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+
+            <div id="printable-area" style="background:#ffffff;color:#0f172a;border:2px solid #552583;border-radius:12px;padding:24px;font-size:12.5px;line-height:1.55;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #552583;padding-bottom:12px;margin-bottom:14px;gap:12px;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  ${renderLogoVisual(58)}
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:20px;color:#552583;text-transform:uppercase;line-height:1.05;">${escapeHTML(cfg.academyName)}</div>
+                    <div style="font-size:11px;font-weight:700;color:#475569;">CARTA OFICIAL DE ACEPTACIÓN Y LINEAMIENTOS • TEMPORADA 2026</div>
+                  </div>
+                </div>
+                <div style="text-align:right;font-size:11px;color:#475569;">
+                  <div>Tequisquiapan, Qro.</div>
+                  <div>${escapeHTML(formatLongDateES(new Date()))}</div>
+                  <div><strong>Matrícula: ${escapeHTML(p.id)}</strong></div>
+                </div>
+              </div>
+
+              <p style="margin-bottom:10px;">
+                Estimado(a) <strong>${escapeHTML(p.tutorName || 'Padre / Tutor')}</strong>:
+              </p>
+              <p style="margin-bottom:12px;">
+                Nos da mucho gusto confirmar que <strong>${escapeHTML(p.name)}</strong> ha sido aceptado(a) oficialmente como integrante de la <strong>${escapeHTML(cfg.academyName)}</strong> en la categoría <strong>${escapeHTML(p.category)}</strong> con el número de jersey <strong>#${escapeHTML(p.jersey)}</strong>.
+              </p>
+
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:12px;">
+                <div style="font-weight:800;color:#552583;text-transform:uppercase;font-size:11.5px;margin-bottom:6px;">1. Costos, Uniformes y Pagos</div>
+                <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+                  <li><strong>Inscripción Anual:</strong> ${formatMXN(cfg.registrationFee)} MXN.</li>
+                  <li><strong>Mensualidad:</strong> ${formatMXN(p.monthlyFee || cfg.monthlyFee)} MXN (a cubrirse dentro de los primeros 5 días de cada mes).</li>
+                  <li><strong>Uniforme Oficial:</strong> ${formatMXN(cfg.uniformFee)} MXN — ${escapeHTML(cfg.uniformDetails)} (Talla asignada: <strong>${escapeHTML(p.tatSize)}</strong>).</li>
+                </ul>
+              </div>
+
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:12px;">
+                <div style="font-weight:800;color:#552583;text-transform:uppercase;font-size:11.5px;margin-bottom:6px;">2. Entrenamientos, Sede y Torneos</div>
+                <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;">
+                  <li><strong>Días y Horarios:</strong> ${escapeHTML(cfg.trainingDays)}.</li>
+                  <li><strong>Sede:</strong> ${escapeHTML(cfg.trainingVenue)}.</li>
+                  <li><strong>Competencias / Torneos:</strong> ${escapeHTML(cfg.tournaments)}.</li>
+                </ul>
+              </div>
+
+              <p style="margin-bottom:16px;font-size:12px;color:#334155;">
+                <strong>Lineamientos Generales:</strong> ${escapeHTML(cfg.extraNotes)} Al firmar esta carta, el padre o tutor acepta el Reglamento Interno vigente de la academia y autoriza la participación deportiva del menor.
+              </p>
+
+              <!-- Bloque de Firmas -->
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:24px;text-align:center;font-size:10.5px;align-items:end;">
+                <div>
+                  <div style="border-top:1px solid #0f172a;padding-top:5px;margin-top:34px;">
+                    <strong>${escapeHTML(cfg.generalManagerName)}</strong><br/>
+                    <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.generalManagerRole)}</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="border-top:1px solid #0f172a;padding-top:5px;margin-top:34px;">
+                    <strong>${escapeHTML(cfg.headCoachName)}</strong><br/>
+                    <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.headCoachRole)}</span>
+                  </div>
+                </div>
+                <div>
+                  ${p.reglamentoSignature ? `<img src="${p.reglamentoSignature}" alt="Firma Tutor" style="height:44px;object-fit:contain;margin:0 auto 2px auto;display:block;" />` : '<div style="height:34px;"></div>'}
+                  <div style="border-top:1px solid #0f172a;padding-top:5px;">
+                    <strong>${escapeHTML(p.reglamentoSigner || p.tutorName || 'Padre / Tutor')}</strong><br/>
+                    <span style="color:#475569;font-weight:700;">Conformidad Padre / Tutor</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+            </div>
+          </div>
+        `);
+      };
+
+      // =========================================================================
+      // MÓDULO 3: TESORERÍA, PAGOS, EGRESOS Y REPORTE DETALLADO DE EGRESOS
+      // =========================================================================
+      function renderPayments() {
+        const players = state.db.players;
+        const payments = state.db.payments.slice().reverse();
+        const expenses = (state.db.expenses || []).slice().reverse();
+        const totalIn = state.db.payments.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const totalOut = (state.db.expenses || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+        const filtered = players.filter(p => state.payFilter === 'ALL' || p.paymentStatus === state.payFilter);
+
+        const expByCatMap = {};
+        (state.db.expenses || []).forEach(e => {
+          const cat = e.category || 'Otro';
+          expByCatMap[cat] = (expByCatMap[cat] || 0) + (Number(e.amount) || 0);
+        });
+        const expByCat = Object.entries(expByCatMap).sort((a, b) => b[1] - a[1]);
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+              <div class="section-kicker">Módulo 3 • Tesorería, Cobranza y Balance</div>
+              <h2 class="section-title">Control de Pagos, Egresos y Comprobantes</h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="openExpenseReportModal()">📊 Reporte Detallado de Egresos</button>
+              <button type="button" class="btn btn-success" onclick="openPaymentModal()">+ Registrar Ingreso</button>
+              <button type="button" class="btn btn-danger" onclick="openExpenseModal()">- Registrar Egreso</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="kpi-label">Total Ingresos</div>
+              <div class="kpi-value" style="color:var(--success);font-size:26px;">${formatMXN(totalIn)}</div>
+              <div class="kpi-sub">${state.db.payments.length} folio(s) cobrado(s)</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Total Egresos</div>
+              <div class="kpi-value" style="color:var(--danger);font-size:26px;">${formatMXN(totalOut)}</div>
+              <div class="kpi-sub">${(state.db.expenses || []).length} gasto(s) registrado(s)</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Balance Neto</div>
+              <div class="kpi-value" style="color:${totalIn - totalOut >= 0 ? '#4ade80' : '#f87171'};font-size:26px;">${formatMXN(totalIn - totalOut)}</div>
+              <div class="kpi-sub">Flujo disponible en tesorería</div>
+            </div>
+          </div>
+
+          ${expByCat.length > 0 ? `
+            <div class="card" style="margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <div class="card-title" style="margin-bottom:0;">Distribución de Egresos por Categoría</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-xs" onclick="exportExpensesCSV()">Exportar CSV</button>
+                  <button type="button" class="btn btn-primary btn-xs" onclick="openExpenseReportModal()">Ver Reporte Completo / Imprimir PDF</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                ${expByCat.map(([cat, sum]) => {
+                  const pct = totalOut > 0 ? Math.round((sum / totalOut) * 100) : 0;
+                  return `
+                    <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:5px;">
+                        <strong>${escapeHTML(cat)}</strong>
+                        <span><strong style="color:#fca5a5;">${formatMXN(sum)}</strong> <span style="color:var(--text-muted);font-size:11px;">(${pct}%)</span></span>
+                      </div>
+                      <div style="width:100%;height:7px;background:#262636;border-radius:999px;overflow:hidden;">
+                        <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#ef4444,#9d4edd);border-radius:999px;"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Semáforo de Cobranza -->
+          <div class="card" style="margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <div class="card-title" style="margin-bottom:0;">Semáforo de Mensualidades</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${[
+                  { id: 'ALL', label: 'Todos' },
+                  { id: 'al_corriente', label: 'Al corriente' },
+                  { id: 'por_vencer', label: 'Por vencer' },
+                  { id: 'adeudo', label: 'Adeudo' }
+                ].map(f => `
+                  <button type="button" class="btn btn-xs ${state.payFilter === f.id ? 'btn-primary' : 'btn-secondary'}" onclick="state.payFilter='${f.id}';renderAll();">${f.label}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jugador</th>
+                    <th>Tutor</th>
+                    <th>Cuota</th>
+                    <th>Estatus</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(p => {
+                    const waMsg = `Hola ${p.tutorName}, te saludamos de Toros de Tequisquiapan. Te recordamos la mensualidad de ${p.name} por ${formatMXN(p.monthlyFee)}. ¡Gracias por tu apoyo!`;
+                    return `
+                      <tr>
+                        <td><strong>${escapeHTML(p.name)}</strong> <span style="font-size:11px;color:var(--text-muted);">(${escapeHTML(p.category)})</span></td>
+                        <td>${escapeHTML(p.tutorName)}</td>
+                        <td><strong>${formatMXN(p.monthlyFee)}</strong></td>
+                        <td>${getPaymentBadge(p.paymentStatus)}</td>
+                        <td>
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-success btn-xs" onclick="openPaymentModal('${p.id}')">+ Cobrar</button>
+                            ${p.tutorPhone ? `<a href="${buildWhatsAppUrl(p.tutorPhone, waMsg)}" target="_blank" rel="noopener" class="btn btn-secondary btn-xs">WhatsApp</a>` : ''}
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Historial de Ingresos -->
+            <div class="card">
+              <div class="card-title">Folios de Ingresos</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${payments.length === 0 ? '<p style="font-size:12.5px;color:var(--text-muted);">Sin ingresos registrados.</p>' : payments.map(pay => {
+                  const pl = players.find(x => x.id === pay.playerId);
+                  return `
+                    <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                      <div>
+                        <span class="badge badge-green" style="margin-right:6px;">${escapeHTML(pay.id)}</span>
+                        <strong>${escapeHTML(pay.concept)}</strong>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                          ${pl ? escapeHTML(pl.name) : escapeHTML(pay.playerId)} • ${escapeHTML(pay.date)} • ${escapeHTML(pay.method)}
+                        </div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <strong style="color:var(--success);font-family:var(--font-display);font-size:17px;">+${formatMXN(pay.amount)}</strong>
+                        <button type="button" class="btn btn-secondary btn-xs" onclick="openReceiptModal('${pay.id}')">Recibo</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Historial de Egresos -->
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+                <div class="card-title" style="margin-bottom:0;">Registro de Egresos Operativos</div>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="openExpenseReportModal()">Reporte PDF</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${expenses.length === 0 ? '<p style="font-size:12.5px;color:var(--text-muted);">Sin egresos registrados.</p>' : expenses.map(exp => `
+                  <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div>
+                      <span class="badge badge-red" style="margin-right:6px;">${escapeHTML(exp.category)}</span>
+                      <strong>${escapeHTML(exp.description)}</strong>
+                      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                        ${escapeHTML(exp.id)} • ${escapeHTML(exp.date)} • ${escapeHTML(exp.paymentMethod || 'Efectivo')}
+                        ${exp.provider ? ` • Prov: <strong style="color:#e2e8f0;">${escapeHTML(exp.provider)}</strong>` : ''}
+                        ${exp.reference ? ` • Ref: <span style="font-family:var(--font-mono);">${escapeHTML(exp.reference)}</span>` : ''}
+                      </div>
+                      ${exp.notes ? `<div style="font-size:11px;color:#94a3b8;margin-top:2px;">Nota: ${escapeHTML(exp.notes)}</div>` : ''}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <strong style="color:var(--danger);font-family:var(--font-display);font-size:17px;">-${formatMXN(exp.amount)}</strong>
+                      <button type="button" class="btn btn-secondary btn-xs" onclick="openExpenseModal('${exp.id}')">Editar</button>
+                      <button type="button" class="btn btn-danger btn-xs" onclick="deleteExpense('${exp.id}')">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      window.openPaymentModal = function(preselectPlayerId) {
+        const players = state.db.players;
+        const selected = players.find(p => p.id === preselectPlayerId) || players[0];
+        openModal(`
+          <form onsubmit="submitPaymentForm(event)" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 class="section-title" style="font-size:20px;">Registrar Ingreso / Pago</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div>
+              <label class="label">Jugador *</label>
+              <select name="playerId" class="select" required>
+                ${players.map(p => `<option value="${p.id}" ${selected && p.id === selected.id ? 'selected' : ''}>${escapeHTML(p.name)} (${escapeHTML(p.id)})</option>`).join('')}
+              </select>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="label">Concepto *</label>
+                <input type="text" name="concept" class="input" required value="Mensualidad" />
+              </div>
+              <div>
+                <label class="label">Monto (MXN) *</label>
+                <input type="number" step="0.01" name="amount" class="input" required value="${selected ? selected.monthlyFee : state.db.config.monthlyFee}" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="label">Método de Pago</label>
+                <select name="method" class="select">
+                  <option value="Transferencia">Transferencia</option>
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Tarjeta">Tarjeta</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Fecha</label>
+                <input type="date" name="date" class="input" value="${new Date().toISOString().split('T')[0]}" required />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-success">Guardar Pago</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.submitPaymentForm = function(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const playerId = fd.get('playerId');
+        let num = state.db.payments.length + 1;
+        while (state.db.payments.some(x => x.id === `FOL-2026-${String(num).padStart(3, '0')}`)) num++;
+        const id = `FOL-2026-${String(num).padStart(3, '0')}`;
+        state.db.payments.push({
+          id,
+          playerId,
+          concept: String(fd.get('concept') || '').trim(),
+          amount: Number(fd.get('amount')) || 0,
+          method: fd.get('method') || 'Transferencia',
+          date: fd.get('date')
+        });
+        const pl = state.db.players.find(p => p.id === playerId);
+        if (pl) pl.paymentStatus = 'al_corriente';
+        saveState();
+        closeModal();
+        showToast('Pago registrado con folio ' + id);
+        renderAll();
+      };
+
+      window.openReceiptModal = function(paymentId) {
+        const pay = state.db.payments.find(x => x.id === paymentId);
+        if (!pay) return;
+        const pl = state.db.players.find(x => x.id === pay.playerId);
+        const cfg = state.db.config;
+
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-kicker">Recibo Oficial de Pago</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div id="printable-area" style="background:#ffffff;color:#0f172a;border:2px solid #552583;border-radius:12px;padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #552583;padding-bottom:10px;margin-bottom:12px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  ${renderLogoVisual(48)}
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:18px;color:#552583;">${escapeHTML(cfg.academyName)}</div>
+                    <div style="font-size:11px;color:#475569;">COMPROBANTE OFICIAL DE PAGO</div>
+                  </div>
+                </div>
+                <div style="text-align:right;font-size:11.5px;">
+                  <strong style="color:#552583;font-family:var(--font-mono);">${escapeHTML(pay.id)}</strong><br/>
+                  <span>${escapeHTML(pay.date)}</span>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:14px;">
+                <div><strong>Jugador:</strong> ${pl ? escapeHTML(pl.name) : escapeHTML(pay.playerId)}</div>
+                <div><strong>Categoría:</strong> ${pl ? escapeHTML(pl.category) : '—'}</div>
+                <div><strong>Concepto:</strong> ${escapeHTML(pay.concept)}</div>
+                <div><strong>Método:</strong> ${escapeHTML(pay.method)}</div>
+              </div>
+              <div style="background:#f3e8ff;border:1px solid #d8b4fe;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+                <strong style="color:#552583;">TOTAL RECIBIDO</strong>
+                <strong style="font-family:var(--font-display);font-size:22px;color:#552583;">${formatMXN(pay.amount)} MXN</strong>
+              </div>
+              <div style="margin-top:24px;text-align:center;font-size:11px;">
+                <div style="border-top:1px solid #0f172a;display:inline-block;padding:5px 28px 0 28px;">
+                  <strong>${escapeHTML(cfg.generalManagerName)}</strong><br/>
+                  <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.generalManagerRole)} — Tesorería</span>
+                </div>
+              </div>
+            </div>
+            <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.openExpenseModal = function(expenseId) {
+        const exp = expenseId ? (state.db.expenses || []).find(x => x.id === expenseId) : null;
+        const cats = ['Renta de Campo', 'Arbitrajes', 'Staff / Coaches', 'Material Deportivo', 'Inscripción Torneo', 'Uniformes TAT', 'Hidratación / Botiquín', 'Mantenimiento / Otros'];
+        const methods = ['Transferencia', 'Efectivo', 'Tarjeta'];
+        openModal(`
+          <form onsubmit="submitExpenseForm(event, '${exp ? exp.id : ''}')" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
+              <h3 class="section-title" style="font-size:20px;">${exp ? 'Editar Egreso: ' + escapeHTML(exp.id) : 'Registrar Egreso Operativo'}</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="label">Categoría *</label>
+                <select name="category" class="select">
+                  ${cats.map(c => `<option value="${c}" ${exp && exp.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="label">Monto (MXN) *</label>
+                <input type="number" step="0.01" name="amount" class="input" required min="1" value="${exp ? exp.amount : ''}" placeholder="500" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="label">Proveedor / Beneficiario *</label>
+                <input type="text" name="provider" class="input" required value="${exp ? escapeHTML(exp.provider || '') : ''}" placeholder="Ej. Unidad Deportiva / Colegio Árbitros / TAT" />
+              </div>
+              <div>
+                <label class="label">Método de Pago</label>
+                <select name="paymentMethod" class="select">
+                  ${methods.map(m => `<option value="${m}" ${exp && (exp.paymentMethod || 'Transferencia') === m ? 'selected' : ''}>${m}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="label">Concepto / Descripción Detallada *</label>
+              <input type="text" name="description" class="input" required value="${exp ? escapeHTML(exp.description || '') : ''}" placeholder="Ej. Renta de campo mes noviembre" />
+            </div>
+            <div class="grid-3">
+              <div>
+                <label class="label">Fecha *</label>
+                <input type="date" name="date" class="input" value="${exp ? escapeHTML(exp.date) : new Date().toISOString().split('T')[0]}" required />
+              </div>
+              <div>
+                <label class="label">Folio / Factura / Referencia</label>
+                <input type="text" name="reference" class="input" value="${exp ? escapeHTML(exp.reference || '') : ''}" placeholder="Ej. SPEI-1234 / Nota #5" style="font-family:var(--font-mono);" />
+              </div>
+              <div>
+                <label class="label">Autorizado Por</label>
+                <input type="text" name="authorizedBy" class="input" value="${exp ? escapeHTML(exp.authorizedBy || state.db.config.generalManagerName) : escapeHTML(state.db.config.generalManagerName)}" />
+              </div>
+            </div>
+            <div>
+              <label class="label">Observaciones / Notas (Opcional)</label>
+              <textarea name="notes" class="textarea" style="min-height:58px;" placeholder="Detalles adicionales del gasto o comprobante...">${exp ? escapeHTML(exp.notes || '') : ''}</textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+              <button type="submit" class="btn btn-danger">${exp ? 'Guardar Cambios' : 'Guardar Egreso'}</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.submitExpenseForm = function(e, existingId) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (!Array.isArray(state.db.expenses)) state.db.expenses = [];
+        const payload = {
+          category: fd.get('category'),
+          provider: String(fd.get('provider') || '').trim(),
+          paymentMethod: fd.get('paymentMethod') || 'Transferencia',
+          description: String(fd.get('description') || '').trim(),
+          reference: String(fd.get('reference') || '').trim(),
+          authorizedBy: String(fd.get('authorizedBy') || state.db.config.generalManagerName).trim(),
+          notes: String(fd.get('notes') || '').trim(),
+          amount: Number(fd.get('amount')) || 0,
+          date: fd.get('date')
+        };
+
+        if (existingId) {
+          const idx = state.db.expenses.findIndex(x => x.id === existingId);
+          if (idx >= 0) {
+            state.db.expenses[idx] = Object.assign({ id: existingId }, payload);
+            showToast('Egreso actualizado: ' + existingId);
+          }
+        } else {
+          let nextNum = state.db.expenses.length + 1;
+          while (state.db.expenses.some(x => x.id === `EGR-2026-${String(nextNum).padStart(3, '0')}`)) nextNum++;
+          const newId = `EGR-2026-${String(nextNum).padStart(3, '0')}`;
+          state.db.expenses.push(Object.assign({ id: newId }, payload));
+          showToast('Egreso registrado: ' + newId);
+        }
+        saveState();
+        closeModal();
+        renderAll();
+      };
+
+      window.deleteExpense = function(id) {
+        state.db.expenses = (state.db.expenses || []).filter(x => x.id !== id);
+        saveState();
+        showToast('Egreso eliminado');
+        renderAll();
+      };
+
+      // REPORTE DETALLADO DE EGRESOS
+      function getFilteredExpensesForReport() {
+        const f = state.expenseReport;
+        return (state.db.expenses || []).filter(e => {
+          if (f.category !== 'ALL' && e.category !== f.category) return false;
+          if (f.method !== 'ALL' && (e.paymentMethod || 'Efectivo') !== f.method) return false;
+          if (f.from && e.date < f.from) return false;
+          if (f.to && e.date > f.to) return false;
+          return true;
+        }).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      }
+
+      window.updateExpenseReportFilter = function(field, val) {
+        state.expenseReport[field] = val;
+        openExpenseReportModal();
+      };
+
+      window.resetExpenseReportFilters = function() {
+        state.expenseReport = { from: '', to: '', category: 'ALL', method: 'ALL' };
+        openExpenseReportModal();
+      };
+
+      window.openExpenseReportModal = function() {
+        const cfg = state.db.config;
+        const f = state.expenseReport;
+        const allExpenses = state.db.expenses || [];
+        const list = getFilteredExpensesForReport();
+        const cats = ['ALL', ...Array.from(new Set(allExpenses.map(e => e.category).filter(Boolean)))];
+        const methods = ['ALL', 'Transferencia', 'Efectivo', 'Tarjeta'];
+
+        const periodPayments = (state.db.payments || []).filter(p => {
+          if (f.from && p.date < f.from) return false;
+          if (f.to && p.date > f.to) return false;
+          return true;
+        });
+        const totalInPeriod = periodPayments.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const totalOutPeriod = list.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const netPeriod = totalInPeriod - totalOutPeriod;
+
+        const byCatMap = {};
+        const byMethodMap = {};
+        list.forEach(e => {
+          const cat = e.category || 'Otro';
+          const met = e.paymentMethod || 'Efectivo';
+          if (!byCatMap[cat]) byCatMap[cat] = { count: 0, total: 0 };
+          byCatMap[cat].count++;
+          byCatMap[cat].total += Number(e.amount || 0);
+          byMethodMap[met] = (byMethodMap[met] || 0) + Number(e.amount || 0);
+        });
+        const byCatRows = Object.entries(byCatMap).sort((a, b) => b[1].total - a[1].total);
+        const byMethodRows = Object.entries(byMethodMap).sort((a, b) => b[1] - a[1]);
+
+        const periodLabel = (f.from || f.to) ? `Del ${f.from || 'Inicio'} al ${f.to || 'Hoy'}` : 'Histórico Completo';
+
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="section-kicker">Tesorería Oficial • Reporte Detallado de Egresos</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+
+            <div class="no-print" style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:12px;padding:12px;">
+              <div class="grid-4" style="margin-bottom:8px;">
+                <div>
+                  <label class="label">Desde Fecha</label>
+                  <input type="date" class="input" value="${escapeHTML(f.from)}" onchange="updateExpenseReportFilter('from', this.value)" />
+                </div>
+                <div>
+                  <label class="label">Hasta Fecha</label>
+                  <input type="date" class="input" value="${escapeHTML(f.to)}" onchange="updateExpenseReportFilter('to', this.value)" />
+                </div>
+                <div>
+                  <label class="label">Categoría</label>
+                  <select class="select" onchange="updateExpenseReportFilter('category', this.value)">
+                    ${cats.map(c => `<option value="${escapeHTML(c)}" ${f.category === c ? 'selected' : ''}>${c === 'ALL' ? 'Todas las categorías' : escapeHTML(c)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="label">Método de Pago</label>
+                  <select class="select" onchange="updateExpenseReportFilter('method', this.value)">
+                    ${methods.map(m => `<option value="${escapeHTML(m)}" ${f.method === m ? 'selected' : ''}>${m === 'ALL' ? 'Todos los métodos' : escapeHTML(m)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:11.5px;color:var(--text-muted);">Mostrando <strong style="color:#fff;">${list.length}</strong> movimiento(s) de egreso.</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-xs" onclick="resetExpenseReportFilters()">Limpiar Filtros</button>
+                  <button type="button" class="btn btn-success btn-xs" onclick="exportExpensesCSV(true)">Exportar Filtrado (CSV)</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="printable-area" style="background:#ffffff;color:#0f172a;border:2px solid #552583;border-radius:12px;padding:22px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #552583;padding-bottom:12px;margin-bottom:14px;gap:12px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  ${renderLogoVisual(58)}
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:20px;color:#552583;text-transform:uppercase;line-height:1.05;">${escapeHTML(cfg.academyName)}</div>
+                    <div style="font-size:11px;font-weight:700;color:#475569;margin-top:2px;">REPORTE DETALLADO DE EGRESOS Y BALANCE OPERATIVO</div>
+                  </div>
+                </div>
+                <div style="text-align:right;font-size:11px;color:#475569;">
+                  <div><strong>Periodo:</strong> ${escapeHTML(periodLabel)}</div>
+                  <div><strong>Filtro:</strong> ${f.category === 'ALL' ? 'Todas las categorías' : escapeHTML(f.category)} • ${f.method === 'ALL' ? 'Todos los métodos' : escapeHTML(f.method)}</div>
+                  <div><strong>Emitido:</strong> ${escapeHTML(formatLongDateES(new Date()))}</div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;">
+                <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px;">
+                  <div style="font-size:9.5px;font-weight:700;color:#166534;text-transform:uppercase;">Ingresos del Periodo</div>
+                  <div style="font-family:var(--font-display);font-size:18px;color:#15803d;margin-top:2px;">${formatMXN(totalInPeriod)}</div>
+                </div>
+                <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px;">
+                  <div style="font-size:9.5px;font-weight:700;color:#991b1b;text-transform:uppercase;">Total Egresos</div>
+                  <div style="font-family:var(--font-display);font-size:18px;color:#dc2626;margin-top:2px;">${formatMXN(totalOutPeriod)}</div>
+                </div>
+                <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:10px;">
+                  <div style="font-size:9.5px;font-weight:700;color:#552583;text-transform:uppercase;">Balance Neto</div>
+                  <div style="font-family:var(--font-display);font-size:18px;color:${netPeriod >= 0 ? '#15803d' : '#dc2626'};margin-top:2px;">${formatMXN(netPeriod)}</div>
+                </div>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+                  <div style="font-size:9.5px;font-weight:700;color:#475569;text-transform:uppercase;">Movimientos</div>
+                  <div style="font-family:var(--font-display);font-size:18px;color:#0f172a;margin-top:2px;">${list.length} gasto(s)</div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:16px;">
+                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+                  <div style="font-size:11px;font-weight:800;color:#552583;text-transform:uppercase;margin-bottom:6px;">Desglose por Categoría</div>
+                  ${byCatRows.length === 0 ? '<div style="font-size:11.5px;color:#64748b;">Sin egresos en este filtro.</div>' : `
+                    <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+                      <thead>
+                        <tr style="border-bottom:1px solid #cbd5e1;">
+                          <th style="padding:4px 4px;color:#475569;">Categoría</th>
+                          <th style="padding:4px 4px;text-align:center;color:#475569;">Cant.</th>
+                          <th style="padding:4px 4px;text-align:right;color:#475569;">Subtotal</th>
+                          <th style="padding:4px 4px;text-align:right;color:#475569;">%</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${byCatRows.map(([cat, info]) => {
+                          const pct = totalOutPeriod > 0 ? Math.round((info.total / totalOutPeriod) * 100) : 0;
+                          return `
+                            <tr style="border-bottom:1px solid #f1f5f9;">
+                              <td style="padding:5px 4px;"><strong>${escapeHTML(cat)}</strong></td>
+                              <td style="padding:5px 4px;text-align:center;">${info.count}</td>
+                              <td style="padding:5px 4px;text-align:right;color:#dc2626;font-weight:700;">${formatMXN(info.total)}</td>
+                              <td style="padding:5px 4px;text-align:right;color:#475569;">${pct}%</td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  `}
+                </div>
+
+                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;">
+                  <div style="font-size:11px;font-weight:800;color:#552583;text-transform:uppercase;margin-bottom:6px;">Desglose por Método de Pago</div>
+                  ${byMethodRows.length === 0 ? '<div style="font-size:11.5px;color:#64748b;">Sin datos.</div>' : `
+                    <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+                      <thead>
+                        <tr style="border-bottom:1px solid #cbd5e1;">
+                          <th style="padding:4px 4px;color:#475569;">Método</th>
+                          <th style="padding:4px 4px;text-align:right;color:#475569;">Total</th>
+                          <th style="padding:4px 4px;text-align:right;color:#475569;">%</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${byMethodRows.map(([met, sum]) => {
+                          const pct = totalOutPeriod > 0 ? Math.round((sum / totalOutPeriod) * 100) : 0;
+                          return `
+                            <tr style="border-bottom:1px solid #f1f5f9;">
+                              <td style="padding:5px 4px;"><strong>${escapeHTML(met)}</strong></td>
+                              <td style="padding:5px 4px;text-align:right;font-weight:700;">${formatMXN(sum)}</td>
+                              <td style="padding:5px 4px;text-align:right;color:#475569;">${pct}%</td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  `}
+                </div>
+              </div>
+
+              <div style="font-size:11px;font-weight:800;color:#552583;text-transform:uppercase;margin-bottom:6px;">Detalle Cronológico de Egresos</div>
+              ${list.length === 0 ? '<p style="font-size:12px;color:#64748b;padding:10px;border:1px dashed #cbd5e1;border-radius:8px;text-align:center;">No existen egresos registrados con los filtros seleccionados.</p>' : `
+                <div class="table-wrap">
+                  <table style="width:100%;border-collapse:collapse;font-size:11px;">
+                    <thead>
+                      <tr style="background:#f3e8ff;border-bottom:2px solid #552583;">
+                        <th style="padding:6px 5px;color:#552583;">Folio / Fecha</th>
+                        <th style="padding:6px 5px;color:#552583;">Categoría</th>
+                        <th style="padding:6px 5px;color:#552583;">Proveedor y Concepto</th>
+                        <th style="padding:6px 5px;color:#552583;">Método / Ref.</th>
+                        <th style="padding:6px 5px;color:#552583;">Autorizó</th>
+                        <th style="padding:6px 5px;text-align:right;color:#552583;">Monto</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${list.map(e => `
+                        <tr style="border-bottom:1px solid #e2e8f0;">
+                          <td style="padding:6px 5px;white-space:nowrap;">
+                            <strong style="font-family:var(--font-mono);color:#552583;">${escapeHTML(e.id)}</strong><br/>
+                            <span style="color:#64748b;">${escapeHTML(e.date)}</span>
+                          </td>
+                          <td style="padding:6px 5px;"><strong>${escapeHTML(e.category)}</strong></td>
+                          <td style="padding:6px 5px;">
+                            <strong>${escapeHTML(e.provider || 'Sin proveedor')}</strong><br/>
+                            <span style="color:#334155;">${escapeHTML(e.description)}</span>
+                            ${e.notes ? `<div style="font-size:10px;color:#64748b;font-style:italic;">Nota: ${escapeHTML(e.notes)}</div>` : ''}
+                          </td>
+                          <td style="padding:6px 5px;white-space:nowrap;">
+                            ${escapeHTML(e.paymentMethod || 'Efectivo')}<br/>
+                            <span style="font-family:var(--font-mono);color:#64748b;font-size:10px;">${escapeHTML(e.reference || '—')}</span>
+                          </td>
+                          <td style="padding:6px 5px;font-size:10.5px;color:#334155;">${escapeHTML(e.authorizedBy || cfg.generalManagerName)}</td>
+                          <td style="padding:6px 5px;text-align:right;font-weight:800;color:#dc2626;white-space:nowrap;">${formatMXN(e.amount)}</td>
+                        </tr>
+                      `).join('')}
+                      <tr style="background:#fef2f2;border-top:2px solid #dc2626;">
+                        <td colspan="5" style="padding:7px 5px;text-align:right;font-weight:800;color:#991b1b;text-transform:uppercase;">Total Egresos del Reporte</td>
+                        <td style="padding:7px 5px;text-align:right;font-weight:800;font-size:13px;color:#dc2626;white-space:nowrap;">${formatMXN(totalOutPeriod)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              `}
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;text-align:center;font-size:11px;">
+                <div>
+                  <div style="border-top:1px solid #0f172a;padding-top:5px;margin-top:34px;">
+                    <strong>${escapeHTML(cfg.generalManagerName)}</strong><br/>
+                    <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.generalManagerRole)} — Revisión y Tesorería</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="border-top:1px solid #0f172a;padding-top:5px;margin-top:34px;">
+                    <strong>${escapeHTML(cfg.headCoachName)}</strong><br/>
+                    <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.headCoachRole)} — Vo. Bo. Dirección Deportiva</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-success" onclick="exportExpensesCSV(true)">Exportar Excel / CSV</button>
+              <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+            </div>
+          </div>
+        `);
+      };
+
+      // =========================================================================
+      // MÓDULO 4: ASISTENCIA, CANCHA, CRONÓMETRO, COMBINE Y CONVOCATORIAS
+      // =========================================================================
+      function formatTimerMs(ms) {
+        const totalSec = Math.floor(ms / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        const tenths = Math.floor((ms % 1000) / 100);
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
+      }
+
+      window.toggleTimer = function() {
+        if (state.timer.running) {
+          state.timer.elapsedMs += Date.now() - state.timer.startTs;
+          state.timer.running = false;
+          if (timerIntervalId) clearInterval(timerIntervalId);
+        } else {
+          state.timer.startTs = Date.now();
+          state.timer.running = true;
+          timerIntervalId = setInterval(() => {
+            const el = document.getElementById('live-timer-display');
+            if (el) el.textContent = formatTimerMs(state.timer.elapsedMs + (Date.now() - state.timer.startTs));
+          }, 100);
+        }
+        renderAll();
+      };
+
+      window.resetTimer = function() {
+        if (timerIntervalId) clearInterval(timerIntervalId);
+        state.timer = { running: false, elapsedMs: 0, startTs: 0, laps: [] };
+        renderAll();
+      };
+
+      window.lapTimer = function() {
+        const cur = state.timer.running ? state.timer.elapsedMs + (Date.now() - state.timer.startTs) : state.timer.elapsedMs;
+        state.timer.laps.unshift(formatTimerMs(cur));
+        renderAll();
+      };
+
+      window.markAttendance = function(playerId, status) {
+        if (!state.db.attendance[state.attendanceDate]) state.db.attendance[state.attendanceDate] = {};
+        state.db.attendance[state.attendanceDate][playerId] = status;
+        saveState();
+        renderAll();
+      };
+
+      window.quickCheckIn = function(e) {
+        e.preventDefault();
+        const inp = document.getElementById('quick-checkin-input');
+        const q = String(inp ? inp.value : '').trim().toUpperCase();
+        if (!q) return;
+        const pl = state.db.players.find(p => p.id.toUpperCase() === q || String(p.jersey) === q || p.name.toUpperCase().includes(q));
+        if (!pl) {
+          showToast('No se encontró jugador con: ' + q);
+          return;
+        }
+        markAttendance(pl.id, 'presente');
+        showToast(`Check-in registrado: ${pl.name} (#${pl.jersey})`);
+        if (inp) inp.value = '';
+      };
+
+      window.saveMetric = function(playerId, field, value) {
+        const pl = state.db.players.find(p => p.id === playerId);
+        if (!pl) return;
+        if (!pl.metrics) pl.metrics = {};
+        pl.metrics[field] = Number(value) || 0;
+        saveState();
+        showToast('Métrica Combine guardada');
+      };
+
+      window.addSessionBlock = function(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.db.sessions.push({
+          id: 'SES-' + Date.now(),
+          title: String(fd.get('title') || '').trim(),
+          duration: Number(fd.get('duration')) || 20,
+          focus: String(fd.get('focus') || '').trim()
+        });
+        saveState();
+        e.target.reset();
+        renderAll();
+      };
+
+      window.deleteSessionBlock = function(id) {
+        state.db.sessions = state.db.sessions.filter(s => s.id !== id);
+        saveState();
+        renderAll();
+      };
+
+      window.toggleCallupPlayer = function(id) {
+        const idx = state.callup.selectedIds.indexOf(id);
+        if (idx >= 0) state.callup.selectedIds.splice(idx, 1);
+        else state.callup.selectedIds.push(id);
+        renderAll();
+      };
+
+      window.selectEligibleCallup = function() {
+        state.callup.selectedIds = state.db.players
+          .filter(p => (state.callup.category === 'ALL' || p.category === state.callup.category) && p.paymentStatus !== 'adeudo')
+          .map(p => p.id);
+        renderAll();
+      };
+
+      window.shareCallupWhatsApp = function() {
+        const c = state.callup;
+        const selected = state.db.players.filter(p => c.selectedIds.includes(p.id));
+        if (selected.length === 0) {
+          showToast('Selecciona al menos un jugador convocado');
+          return;
+        }
+        const text = `🏈 CONVOCATORIA OFICIAL — TOROS DE TEQUISQUIAPAN\nPartido: ${c.opponent}\nFecha: ${c.date} • Cita: ${c.time} hrs\nSede: ${c.venue}\n\nConvocados (${selected.length}):\n` +
+          selected.map((p, i) => `${i + 1}. #${p.jersey} ${p.name} (${p.category})`).join('\n') +
+          `\n\nPresentarse con uniforme oficial TAT, protector bucal e hidratación.`;
+        if (navigator.share) {
+          navigator.share({ title: 'Convocatoria Toros', text }).catch(() => {
+            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+          });
+        } else {
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        }
+      };
+
+      function renderCoach() {
+        const sub = state.coachSubTab;
+        const dayMap = state.db.attendance[state.attendanceDate] || {};
+        const curMs = state.timer.running ? state.timer.elapsedMs + (Date.now() - state.timer.startTs) : state.timer.elapsedMs;
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+              <div class="section-kicker">Módulo 4 • Operación en Cancha</div>
+              <h2 class="section-title">Asistencia, Estaciones, Combine y Convocatorias</h2>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${[
+                { id: 'attendance', label: 'Pase de Lista' },
+                { id: 'sessions', label: 'Sesión y Cronómetro' },
+                { id: 'combine', label: 'Métricas Combine' },
+                { id: 'callup', label: 'Convocatoria Partido' }
+              ].map(t => `
+                <button type="button" class="btn btn-sm ${sub === t.id ? 'btn-primary' : 'btn-secondary'}" onclick="state.coachSubTab='${t.id}';renderAll();">${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${sub === 'attendance' ? `
+            <div class="card" style="margin-bottom:16px;">
+              <div class="grid-2">
+                <div>
+                  <label class="label">Fecha de Entrenamiento</label>
+                  <input type="date" class="input" value="${escapeHTML(state.attendanceDate)}" onchange="state.attendanceDate=this.value;renderAll();" />
+                </div>
+                <form onsubmit="quickCheckIn(event)">
+                  <label class="label">Check-in Rápido (Matrícula, #Jersey o Nombre)</label>
+                  <div style="display:flex;gap:8px;">
+                    <input type="text" id="quick-checkin-input" class="input" placeholder="Ej. TOR-001 o 12" />
+                    <button type="submit" class="btn btn-success">✓ Check-in</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${state.db.players.map(p => {
+                const st = dayMap[p.id] || '';
+                return `
+                  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <img src="${p.photo || generateDemoAvatar(p.name.slice(0,2).toUpperCase(), p.jersey, '#552583')}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;" />
+                      <div>
+                        <strong>#${escapeHTML(p.jersey)} ${escapeHTML(p.name)}</strong>
+                        <div style="font-size:11.5px;color:var(--text-muted);">
+                          ${escapeHTML(p.category)} • ${escapeHTML(p.id)}
+                          ${p.allergies && p.allergies.toLowerCase() !== 'ninguna' ? ` • <span style="color:#fcd34d;">⚠️ Alergia: ${escapeHTML(p.allergies)}</span>` : ''}
+                          ${p.paymentStatus === 'adeudo' ? ' • <span style="color:#fca5a5;">💳 Adeudo</span>' : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="btn btn-sm ${st === 'presente' ? 'btn-success' : 'btn-secondary'}" onclick="markAttendance('${p.id}','presente')">Presente</button>
+                      <button type="button" class="btn btn-sm ${st === 'retardo' ? 'btn-accent' : 'btn-secondary'}" onclick="markAttendance('${p.id}','retardo')">Retardo</button>
+                      <button type="button" class="btn btn-sm ${st === 'falta' ? 'btn-danger' : 'btn-secondary'}" onclick="markAttendance('${p.id}','falta')">Falta</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          ${sub === 'sessions' ? `
+            <div class="grid-main-side">
+              <div class="card">
+                <div class="card-title">Estaciones de Entrenamiento</div>
+                <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+                  ${state.db.sessions.map(s => `
+                    <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                      <div>
+                        <span class="badge badge-purple">${s.duration} min</span>
+                        <strong style="margin-left:6px;">${escapeHTML(s.title)}</strong>
+                        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHTML(s.focus)}</div>
+                      </div>
+                      <button type="button" class="btn btn-danger btn-xs" onclick="deleteSessionBlock('${s.id}')">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+                <form onsubmit="addSessionBlock(event)" class="grid-3">
+                  <input type="text" name="title" class="input" required placeholder="Nombre estación" />
+                  <input type="number" name="duration" class="input" required placeholder="Minutos" value="20" />
+                  <div style="display:flex;gap:6px;">
+                    <input type="text" name="focus" class="input" placeholder="Objetivo" />
+                    <button type="submit" class="btn btn-primary">+</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card" style="text-align:center;">
+                <div class="card-title">Cronómetro de Cancha</div>
+                <div id="live-timer-display" style="font-family:var(--font-mono);font-size:44px;font-weight:800;color:var(--toro-accent);margin:10px 0;">${formatTimerMs(curMs)}</div>
+                <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn ${state.timer.running ? 'btn-danger' : 'btn-success'}" onclick="toggleTimer()">${state.timer.running ? 'Pausar' : 'Iniciar'}</button>
+                  <button type="button" class="btn btn-secondary" onclick="lapTimer()">Vuelta</button>
+                  <button type="button" class="btn btn-secondary" onclick="resetTimer()">Reiniciar</button>
+                </div>
+                ${state.timer.laps.length > 0 ? `
+                  <div style="margin-top:12px;text-align:left;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);">
+                    ${state.timer.laps.slice(0, 6).map((l, i) => `<div>Parcial ${state.timer.laps.length - i}: <strong style="color:#fff;">${l}</strong></div>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          ${sub === 'combine' ? `
+            <div class="card">
+              <div class="card-title">Registro de Métricas Físicas (Combine)</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Jugador</th>
+                      <th>40 Yardas (s)</th>
+                      <th>Pro Agility 5-10-5 (s)</th>
+                      <th>Salto Vertical (cm)</th>
+                      <th>Cono L (s)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${state.db.players.map(p => {
+                      const m = p.metrics || {};
+                      return `
+                        <tr>
+                          <td><strong>${escapeHTML(p.name)}</strong> <span class="badge badge-purple">${escapeHTML(p.category)}</span></td>
+                          <td><input type="number" step="0.01" class="input" style="max-width:95px;" value="${m.fortyYard || ''}" onchange="saveMetric('${p.id}','fortyYard',this.value)" /></td>
+                          <td><input type="number" step="0.01" class="input" style="max-width:95px;" value="${m.proAgility || ''}" onchange="saveMetric('${p.id}','proAgility',this.value)" /></td>
+                          <td><input type="number" step="1" class="input" style="max-width:95px;" value="${m.verticalJump || ''}" onchange="saveMetric('${p.id}','verticalJump',this.value)" /></td>
+                          <td><input type="number" step="0.01" class="input" style="max-width:95px;" value="${m.lCone || ''}" onchange="saveMetric('${p.id}','lCone',this.value)" /></td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${sub === 'callup' ? `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <div class="card-title" style="margin-bottom:0;">Convocatoria Oficial de Partido</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="selectEligibleCallup()">Auto-seleccionar Al Corriente</button>
+                  <button type="button" class="btn btn-success btn-sm" onclick="shareCallupWhatsApp()">Enviar Convocatoria por WhatsApp</button>
+                </div>
+              </div>
+              <div class="grid-4">
+                <div>
+                  <label class="label">Partido / Rival</label>
+                  <input type="text" class="input" value="${escapeHTML(state.callup.opponent)}" oninput="state.callup.opponent=this.value" />
+                </div>
+                <div>
+                  <label class="label">Fecha</label>
+                  <input type="date" class="input" value="${escapeHTML(state.callup.date)}" onchange="state.callup.date=this.value" />
+                </div>
+                <div>
+                  <label class="label">Hora de Cita</label>
+                  <input type="time" class="input" value="${escapeHTML(state.callup.time)}" onchange="state.callup.time=this.value" />
+                </div>
+                <div>
+                  <label class="label">Sede</label>
+                  <input type="text" class="input" value="${escapeHTML(state.callup.venue)}" oninput="state.callup.venue=this.value" />
+                </div>
+              </div>
+              <div class="grid-2">
+                ${state.db.players.map(p => {
+                  const checked = state.callup.selectedIds.includes(p.id);
+                  return `
+                    <div onclick="toggleCallupPlayer('${p.id}')" style="cursor:pointer;background:${checked ? 'rgba(157,78,221,0.2)' : 'var(--bg-obsidian)'};border:1px solid ${checked ? 'var(--toro-accent)' : 'var(--border-color)'};border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                      <div>
+                        <strong>${checked ? '✅' : '⬜'} #${escapeHTML(p.jersey)} ${escapeHTML(p.name)}</strong>
+                        <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(p.category)} • ${escapeHTML(p.position)}</div>
+                      </div>
+                      ${getPaymentBadge(p.paymentStatus)}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // =========================================================================
+      // MÓDULO 5: REGLAMENTO INTERNO CON FIRMA DIGITAL TÁCTIL
+      // =========================================================================
+      let sigDrawing = false;
+      let sigHasStroke = false;
+
+      function initSignaturePad() {
+        const canvas = document.getElementById('reglamento-sig-canvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = Math.max(300, Math.round(rect.width * ratio));
+        canvas.height = Math.round(170 * ratio);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(ratio, ratio);
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0f172a';
+        sigHasStroke = false;
+
+        const getPos = (ev) => {
+          const r = canvas.getBoundingClientRect();
+          const pt = ev.touches ? ev.touches[0] : ev;
+          return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+        };
+
+        const start = (ev) => {
+          ev.preventDefault();
+          sigDrawing = true;
+          sigHasStroke = true;
+          const pos = getPos(ev);
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y);
+        };
+        const move = (ev) => {
+          if (!sigDrawing) return;
+          ev.preventDefault();
+          const pos = getPos(ev);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+        };
+        const end = () => { sigDrawing = false; };
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false });
+        canvas.addEventListener('touchmove', move, { passive: false });
+        canvas.addEventListener('touchend', end);
+      }
+
+      window.clearSignaturePad = function() {
+        const canvas = document.getElementById('reglamento-sig-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sigHasStroke = false;
+      };
+
+      window.saveReglamentoSignature = function() {
+        const pl = state.db.players.find(p => p.id === state.reglamentoPlayerId);
+        if (!pl) return;
+        const canvas = document.getElementById('reglamento-sig-canvas');
+        const signerInp = document.getElementById('reglamento-signer-input');
+        if (!canvas || !sigHasStroke) {
+          showToast('Por favor traza la firma en el recuadro blanco');
+          return;
+        }
+        pl.reglamentoSignature = canvas.toDataURL('image/png');
+        pl.reglamentoSigner = String(signerInp ? signerInp.value : pl.tutorName).trim() || pl.tutorName;
+        pl.reglamentoSignedAt = formatLongDateES(new Date());
+        saveState();
+        showToast('Firma guardada en el expediente de ' + pl.name);
+        renderAll();
+      };
+
+      window.printReglamento = function() {
+        const pl = state.db.players.find(p => p.id === state.reglamentoPlayerId);
+        const cfg = state.db.config;
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-kicker">Reglamento Interno Oficial • Imprimible</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div id="printable-area" style="background:#ffffff;color:#0f172a;border:2px solid #552583;border-radius:12px;padding:22px;font-size:11.5px;line-height:1.5;">
+              <div style="display:flex;align-items:center;gap:12px;border-bottom:3px solid #552583;padding-bottom:10px;margin-bottom:12px;">
+                ${renderLogoVisual(52)}
+                <div>
+                  <div style="font-family:var(--font-display);font-size:19px;color:#552583;">${escapeHTML(cfg.academyName)}</div>
+                  <div style="font-size:11px;font-weight:700;color:#475569;">REGLAMENTO INTERNO PARA JUGADORES, PADRES DE FAMILIA Y STAFF</div>
+                </div>
+              </div>
+              <p><strong>I. Valores y Disposiciones Generales:</strong> Disciplina, respeto, compromiso y trabajo en equipo rigen toda actividad de la academia.</p>
+              <p style="margin-top:6px;"><strong>II. Jugadores:</strong> Puntualidad (10 min antes de entrenar, 30 min antes de juego), 80% asistencia mínima para convocatoria, short sin bolsillos, protector bucal obligatorio, respeto total a coaches, árbitros y rivales, y cuidado de instalaciones.</p>
+              <p style="margin-top:6px;"><strong>III. Padres y Tutores:</strong> Respeto a la zona técnica (no ingresar al campo ni dar indicaciones tácticas), porra positiva sin insultos, entrega/recolección puntual de menores, comunicación en privado (regla de las 24 horas) y pago puntual dentro de los primeros 5 días del mes.</p>
+              <p style="margin-top:6px;"><strong>IV. Coaches y Staff:</strong> Liderazgo con ejemplo, prioridad absoluta a la seguridad física y emocional, planeación estructurada y trato equitativo y respetuoso.</p>
+              <p style="margin-top:6px;"><strong>V. Medidas Disciplinarias:</strong> 1) Amonestación verbal privada, 2) Amonestación escrita / suspensión de partidos o acceso a gradas, 3) Baja definitiva sin reembolso ante agresión o reincidencia grave.</p>
+
+              <div style="margin-top:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;">
+                <strong>Jugador:</strong> ${pl ? escapeHTML(pl.name) + ' (' + escapeHTML(pl.id) + ')' : '_______________________'} •
+                <strong>Fecha:</strong> ${pl && pl.reglamentoSignedAt ? escapeHTML(pl.reglamentoSignedAt) : escapeHTML(formatLongDateES(new Date()))}
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px;text-align:center;font-size:10px;align-items:end;">
+                <div>
+                  <div style="border-top:1px solid #0f172a;padding-top:4px;margin-top:36px;">
+                    <strong>${escapeHTML(cfg.generalManagerName)}</strong><br/>
+                    <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.generalManagerRole)}</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="border-top:1px solid #0f172a;padding-top:4px;margin-top:36px;">
+                    <strong>${escapeHTML(cfg.headCoachName)}</strong><br/>
+                    <span style="color:#552583;font-weight:700;">${escapeHTML(cfg.headCoachRole)}</span>
+                  </div>
+                </div>
+                <div>
+                  ${pl && pl.reglamentoSignature ? `<img src="${pl.reglamentoSignature}" style="height:44px;object-fit:contain;margin:0 auto 2px auto;display:block;" />` : '<div style="height:36px;"></div>'}
+                  <div style="border-top:1px solid #0f172a;padding-top:4px;">
+                    <strong>${pl ? escapeHTML(pl.reglamentoSigner || pl.tutorName) : 'Padre / Tutor'}</strong><br/>
+                    <span style="color:#475569;font-weight:700;">Firma de Conformidad</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+            </div>
+          </div>
+        `);
+      };
+
+      function renderReglamento() {
+        const pl = state.db.players.find(p => p.id === state.reglamentoPlayerId) || state.db.players[0];
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+              <div class="section-kicker">Módulo 5 • Normativa Oficial y Firma Digital</div>
+              <h2 class="section-title">Reglamento Interno — Toros de Tequisquiapan</h2>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="printReglamento()">Imprimir / Guardar PDF</button>
+          </div>
+
+          <div class="grid-main-side">
+            <div class="card" style="display:flex;flex-direction:column;gap:12px;font-size:13px;">
+              <div>
+                <strong style="color:var(--toro-accent);">I. Disposiciones Generales y Valores</strong>
+                <p style="color:#cbd5e1;margin-top:4px;">Formación deportiva, física y humana basada en disciplina, respeto, compromiso y trabajo en equipo.</p>
+              </div>
+              <div>
+                <strong style="color:var(--toro-accent);">II. Reglamento para Jugadores</strong>
+                <p style="color:#cbd5e1;margin-top:4px;">Puntualidad (10 min antes de entrenar, 30 min antes de juego), 80% de asistencia mínima para convocatorias, short sin bolsillos, protector bucal obligatorio, hidratación y respeto absoluto a coaches, árbitros y rivales.</p>
+              </div>
+              <div>
+                <strong style="color:var(--toro-accent);">III. Reglamento para Padres de Familia y Tutores</strong>
+                <p style="color:#cbd5e1;margin-top:4px;">Respeto a la zona técnica (los coaches dirigen, los árbitros sancionan y los padres apoyan), porra positiva, puntualidad en entrega/recolección, regla de 24 horas para comentarios en privado y puntualidad en pagos dentro de los primeros 5 días del mes.</p>
+              </div>
+              <div>
+                <strong style="color:var(--toro-accent);">IV. Reglamento para Coaches y Staff Técnico</strong>
+                <p style="color:#cbd5e1;margin-top:4px;">Liderazgo con ejemplo, integridad física y emocional por encima del marcador, entrenamientos estructurados y trato equitativo.</p>
+              </div>
+              <div>
+                <strong style="color:var(--toro-accent);">V. Medidas Disciplinarias</strong>
+                <p style="color:#cbd5e1;margin-top:4px;">1) Amonestación verbal privada, 2) Amonestación escrita / suspensión temporal, 3) Baja definitiva sin reembolso en casos de agresión o reincidencia grave.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Firma Digital de Conformidad</div>
+              ${!pl ? '<p style="font-size:13px;color:var(--text-muted);">Registra primero un jugador para firmar.</p>' : `
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div>
+                    <label class="label">Expediente del Jugador</label>
+                    <select class="select" onchange="state.reglamentoPlayerId=this.value;renderAll();">
+                      ${state.db.players.map(p => `<option value="${p.id}" ${p.id === pl.id ? 'selected' : ''}>${escapeHTML(p.name)} (${escapeHTML(p.id)})</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="label">Nombre del Padre / Tutor que firma</label>
+                    <input type="text" id="reglamento-signer-input" class="input" value="${escapeHTML(pl.reglamentoSigner || pl.tutorName)}" />
+                  </div>
+                  ${pl.reglamentoSignature ? `
+                    <div style="background:#ffffff;border-radius:10px;padding:10px;text-align:center;color:#0f172a;">
+                      <div style="font-size:11px;font-weight:700;color:#16a34a;">✅ Reglamento Firmado (${escapeHTML(pl.reglamentoSignedAt)})</div>
+                      <img src="${pl.reglamentoSignature}" style="height:70px;object-fit:contain;margin:6px auto;display:block;" />
+                    </div>
+                  ` : ''}
+                  <div>
+                    <label class="label">Traza tu firma aquí (dedo o mouse)</label>
+                    <div class="sig-pad-wrap">
+                      <canvas id="reglamento-sig-canvas" class="sig-canvas"></canvas>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;justify-content:flex-end;">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="clearSignaturePad()">Limpiar</button>
+                    <button type="button" class="btn btn-success btn-sm" onclick="saveReglamentoSignature()">Guardar Firma</button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // MÓDULO 6: PORTAL PADRES Y JUGADOR
+      // =========================================================================
+      function renderParentPortal() {
+        const pl = state.db.players.find(p => p.id === state.parentPlayerId) || state.db.players[0];
+        if (!pl) {
+          return '<div class="card"><p style="color:var(--text-muted);">Aún no hay jugadores registrados en la academia.</p></div>';
+        }
+        const myPayments = state.db.payments.filter(x => x.playerId === pl.id).slice().reverse();
+        const attDates = Object.keys(state.db.attendance);
+        let attended = 0;
+        attDates.forEach(d => {
+          const v = state.db.attendance[d][pl.id];
+          if (v === 'presente' || v === 'retardo') attended++;
+        });
+        const attPct = attDates.length > 0 ? Math.round((attended / attDates.length) * 100) : 100;
+
+        return `
+          <div class="hero-banner">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <img src="${pl.photo || generateDemoAvatar(pl.name.slice(0,2).toUpperCase(), pl.jersey, '#552583')}" style="width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid var(--toro-accent);" />
+              <div>
+                <div class="section-kicker">Portal Padres y Jugador • Matrícula ${escapeHTML(pl.id)}</div>
+                <h2 class="section-title">${escapeHTML(pl.name)}</h2>
+                <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                  <span class="badge badge-purple">Categoría ${escapeHTML(pl.category)}</span>
+                  <span class="badge badge-purple">Jersey #${escapeHTML(pl.jersey)}</span>
+                  ${getPaymentBadge(pl.paymentStatus)}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCredentialModal('${pl.id}')">Mi Credencial</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openAcceptanceLetterModal('${pl.id}')">Carta de Aceptación</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="state.reglamentoPlayerId='${pl.id}';setTab('reglamento');">Reglamento</button>
+            </div>
+          </div>
+
+          ${!state.lockedParentMode ? `
+            <div class="card" style="margin-bottom:16px;">
+              <label class="label">Consultar Expediente por Jugador</label>
+              <select class="select" onchange="state.parentPlayerId=this.value;renderAll();">
+                ${state.db.players.map(p => `<option value="${p.id}" ${p.id === pl.id ? 'selected' : ''}>${escapeHTML(p.id)} — ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="card">
+              <div class="kpi-label">Asistencia Registrada</div>
+              <div class="kpi-value" style="color:var(--toro-accent);">${attPct}%</div>
+              <div class="kpi-sub">${attended} de ${attDates.length} sesiones</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Uniforme Oficial TAT</div>
+              <div class="kpi-value" style="font-size:24px;">Talla ${escapeHTML(pl.tatSize)}</div>
+              <div class="kpi-sub">Estatus: ${escapeHTML(pl.tatStatus || 'Pendiente')}</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Horarios y Sede</div>
+              <div style="font-size:12.5px;margin-top:6px;color:#e2e8f0;">${escapeHTML(state.db.config.trainingDays)}</div>
+              <div class="kpi-sub" style="margin-top:3px;">${escapeHTML(state.db.config.trainingVenue)}</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Mis Recibos y Pagos</div>
+              ${myPayments.length === 0 ? '<p style="font-size:12.5px;color:var(--text-muted);">Sin pagos registrados aún.</p>' : myPayments.map(pay => `
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+                  <div>
+                    <strong>${escapeHTML(pay.concept)}</strong>
+                    <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(pay.id)} • ${escapeHTML(pay.date)}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <strong style="color:var(--success);">${formatMXN(pay.amount)}</strong>
+                    <button type="button" class="btn btn-secondary btn-xs" onclick="openReceiptModal('${pay.id}')">Recibo</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="card">
+              <div class="card-title">Avisos de la Academia</div>
+              ${state.db.notices.slice().reverse().map(n => `
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;margin-bottom:8px;">
+                  <span class="badge badge-purple">${escapeHTML(n.date)}</span>
+                  <div style="font-weight:700;margin-top:4px;">${escapeHTML(n.title)}</div>
+                  <p style="font-size:12px;color:#cbd5e1;margin-top:3px;">${escapeHTML(n.body)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // MÓDULO 7: CONFIGURACIÓN INSTITUCIONAL, SEGURIDAD Y FIREBASE
+      // =========================================================================
+      window.saveAcademyConfig = function(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.db.config = Object.assign(state.db.config, {
+          academyName: String(fd.get('academyName') || '').trim(),
+          generalManagerName: String(fd.get('generalManagerName') || '').trim(),
+          generalManagerRole: String(fd.get('generalManagerRole') || '').trim(),
+          headCoachName: String(fd.get('headCoachName') || '').trim(),
+          headCoachRole: String(fd.get('headCoachRole') || '').trim(),
+          registrationFee: Number(fd.get('registrationFee')) || 500,
+          monthlyFee: Number(fd.get('monthlyFee')) || 650,
+          uniformFee: Number(fd.get('uniformFee')) || 950,
+          trainingDays: String(fd.get('trainingDays') || '').trim(),
+          trainingVenue: String(fd.get('trainingVenue') || '').trim(),
+          tournaments: String(fd.get('tournaments') || '').trim(),
+          uniformDetails: String(fd.get('uniformDetails') || '').trim(),
+          extraNotes: String(fd.get('extraNotes') || '').trim(),
+          requirePin: fd.get('requirePin') === 'on',
+          adminPin: String(fd.get('adminPin') || '2026').trim(),
+          coachPin: String(fd.get('coachPin') || '1234').trim()
+        });
+        saveState();
+        showToast('Configuración institucional guardada');
+        renderAll();
+      };
+
+      window.saveFirebaseSettings = async function(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.fb.dbUrl = String(fd.get('dbUrl') || '').trim();
+        state.fb.nodePath = String(fd.get('nodePath') || 'torosAcademyPro').trim();
+        state.fb.authToken = String(fd.get('authToken') || '').trim();
+        state.fb.autoSync = fd.get('autoSync') === 'on';
+        saveFbConfig();
+        const ok = await pullFromFirebase(false);
+        state.fb.connected = ok;
+        saveFbConfig();
+        startAutoSyncLoop();
+        renderAll();
+      };
+
+      window.copyParentLink = function() {
+        const base = window.location.href.split('?')[0];
+        const link = `${base}?modo=padres&m=${encodeURIComponent(state.parentPlayerId || 'TOR-001')}`;
+        const tmp = document.createElement('textarea');
+        tmp.value = link;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+        showToast('Enlace Modo Padres copiado al portapapeles');
+      };
+
+      window.copyFirebaseRules = function() {
+        const rules = JSON.stringify({ rules: { [state.fb.nodePath || 'torosAcademyPro']: { '.read': true, '.write': true } } }, null, 2);
+        const tmp = document.createElement('textarea');
+        tmp.value = rules;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+        showToast('Reglas JSON copiadas');
+      };
+
+      window.confirmResetEmpty = function() {
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <h3 class="section-title" style="font-size:20px;color:#fca5a5;">Limpiar Datos Demo (Iniciar en Cero)</h3>
+            <p style="font-size:13px;">Se eliminarán los jugadores, pagos, egresos y asistencias de muestra. Se conservará tu escudo y configuración institucional.</p>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+              <button type="button" class="btn btn-danger" onclick="executeResetEmpty()">Sí, Iniciar en Cero</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.executeResetEmpty = function() {
+        state.db.players = [];
+        state.db.payments = [];
+        state.db.expenses = [];
+        state.db.attendance = {};
+        state.db.notices = [];
+        saveState();
+        closeModal();
+        showToast('Base de datos limpia y lista para producción');
+        renderAll();
+      };
+
+      function renderConfig() {
+        const cfg = state.db.config;
+        const fb = state.fb;
+        const rulesSample = JSON.stringify({ rules: { [fb.nodePath || 'torosAcademyPro']: { '.read': true, '.write': true } } }, null, 2);
+
+        return `
+          <div style="margin-bottom:16px;">
+            <div class="section-kicker">Módulo 7 • Identidad, Seguridad y Nube</div>
+            <h2 class="section-title">Configuración Institucional y Conexión Firebase</h2>
+          </div>
+
+          <div class="grid-main-side">
+            <form class="card" onsubmit="saveAcademyConfig(event)" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-title" style="margin-bottom:4px;">Datos Oficiales, Firmas y Costos</div>
+              <div>
+                <label class="label">Nombre de la Academia</label>
+                <input type="text" name="academyName" class="input" value="${escapeHTML(cfg.academyName)}" />
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="label">Firma 1 (Nombre)</label>
+                  <input type="text" name="generalManagerName" class="input" value="${escapeHTML(cfg.generalManagerName)}" />
+                </div>
+                <div>
+                  <label class="label">Firma 1 (Cargo)</label>
+                  <input type="text" name="generalManagerRole" class="input" value="${escapeHTML(cfg.generalManagerRole)}" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="label">Firma 2 (Nombre)</label>
+                  <input type="text" name="headCoachName" class="input" value="${escapeHTML(cfg.headCoachName)}" />
+                </div>
+                <div>
+                  <label class="label">Firma 2 (Cargo)</label>
+                  <input type="text" name="headCoachRole" class="input" value="${escapeHTML(cfg.headCoachRole)}" />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div>
+                  <label class="label">Inscripción (MXN)</label>
+                  <input type="number" name="registrationFee" class="input" value="${cfg.registrationFee}" />
+                </div>
+                <div>
+                  <label class="label">Mensualidad (MXN)</label>
+                  <input type="number" name="monthlyFee" class="input" value="${cfg.monthlyFee}" />
+                </div>
+                <div>
+                  <label class="label">Uniforme TAT (MXN)</label>
+                  <input type="number" name="uniformFee" class="input" value="${cfg.uniformFee}" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <label class="label">Días y Horarios</label>
+                  <input type="text" name="trainingDays" class="input" value="${escapeHTML(cfg.trainingDays)}" />
+                </div>
+                <div>
+                  <label class="label">Sede</label>
+                  <input type="text" name="trainingVenue" class="input" value="${escapeHTML(cfg.trainingVenue)}" />
+                </div>
+              </div>
+              <div>
+                <label class="label">Torneos Vigentes</label>
+                <input type="text" name="tournaments" class="input" value="${escapeHTML(cfg.tournaments)}" />
+              </div>
+              <div>
+                <label class="label">Detalle Paquete Uniformes TAT</label>
+                <input type="text" name="uniformDetails" class="input" value="${escapeHTML(cfg.uniformDetails)}" />
+              </div>
+              <div>
+                <label class="label">Notas en Carta de Aceptación</label>
+                <textarea name="extraNotes" class="textarea">${escapeHTML(cfg.extraNotes)}</textarea>
+              </div>
+              <div style="border-top:1px solid var(--border-color);padding-top:10px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:8px;">
+                  <input type="checkbox" name="requirePin" ${cfg.requirePin ? 'checked' : ''} />
+                  <strong>Activar bloqueo por PIN para Dirección y Coaches</strong>
+                </label>
+                <div class="grid-2">
+                  <div>
+                    <label class="label">PIN Dirección / Admin</label>
+                    <input type="text" name="adminPin" class="input" value="${escapeHTML(cfg.adminPin)}" />
+                  </div>
+                  <div>
+                    <label class="label">PIN Coach en Cancha</label>
+                    <input type="text" name="coachPin" class="input" value="${escapeHTML(cfg.coachPin)}" />
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+              </div>
+            </form>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <form class="card" onsubmit="saveFirebaseSettings(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="card-title" style="margin-bottom:2px;">Conexión Firebase Realtime Database</div>
+                <div>
+                  <label class="label">URL de Firebase Realtime DB</label>
+                  <input type="url" name="dbUrl" class="input" value="${escapeHTML(fb.dbUrl)}" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" />
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="label">Nodo Principal</label>
+                    <input type="text" name="nodePath" class="input" value="${escapeHTML(fb.nodePath)}" />
+                  </div>
+                  <div>
+                    <label class="label">Token Auth (Opcional)</label>
+                    <input type="password" name="authToken" class="input" value="${escapeHTML(fb.authToken)}" />
+                  </div>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;">
+                  <input type="checkbox" name="autoSync" ${fb.autoSync ? 'checked' : ''} />
+                  Sincronización automática cada 6 segundos
+                </label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Probar y Conectar</button>
+                  <button type="button" class="btn btn-success btn-sm" onclick="pushToFirebase(false)">Subir Local → Nube</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="pullFromFirebase(false)">Descargar Nube → Local</button>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <span class="label" style="margin-bottom:0;">Reglas de Firebase (Ejemplo)</span>
+                    <button type="button" class="btn btn-secondary btn-xs" onclick="copyFirebaseRules()">Copiar JSON</button>
+                  </div>
+                  <div class="code-box">${escapeHTML(rulesSample)}</div>
+                </div>
+              </form>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="card-title" style="margin-bottom:2px;">Enlace Modo Padres y Mantenimiento</div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyParentLink()">Copiar Enlace Directo Modo Padres</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="triggerLogoUpload()">Cambiar Escudo Oficial</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="confirmResetEmpty()">Limpiar Datos Demo (Iniciar en Cero)</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // EXPORTACIONES CSV Y RESPALDO JSON
+      // =========================================================================
+      window.exportPlayersCSV = function() {
+        const rows = [['Matricula', 'Nombre', 'CURP', 'Categoria', 'Jersey', 'Posicion', 'TallaTAT', 'EstatusTAT', 'Tutor', 'Telefono', 'Pago']];
+        state.db.players.forEach(p => rows.push([p.id, p.name, p.curp, p.category, p.jersey, p.position, p.tatSize, p.tatStatus, p.tutorName, p.tutorPhone, p.paymentStatus]));
+        const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+        downloadBlob('toros-roster.csv', csv, 'text/csv;charset=utf-8;');
+        showToast('Roster exportado en CSV');
+      };
+
+      window.exportPaymentsCSV = function() {
+        const rows = [['Folio', 'Matricula', 'Concepto', 'Monto', 'Metodo', 'Fecha']];
+        state.db.payments.forEach(p => rows.push([p.id, p.playerId, p.concept, p.amount, p.method, p.date]));
+        const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+        downloadBlob('toros-pagos.csv', csv, 'text/csv;charset=utf-8;');
+        showToast('Pagos exportados en CSV');
+      };
+
+      window.exportExpensesCSV = function(onlyFiltered = false) {
+        const source = onlyFiltered ? getFilteredExpensesForReport() : (state.db.expenses || []);
+        const rows = [['Folio', 'Fecha', 'Categoria', 'Proveedor', 'Concepto', 'MetodoPago', 'ReferenciaFactura', 'Autorizo', 'MontoMXN', 'Notas']];
+        source.forEach(e => rows.push([
+          e.id,
+          e.date,
+          e.category,
+          e.provider || '',
+          e.description || '',
+          e.paymentMethod || 'Efectivo',
+          e.reference || '',
+          e.authorizedBy || state.db.config.generalManagerName,
+          e.amount || 0,
+          e.notes || ''
+        ]));
+        const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
+        downloadBlob('toros-reporte-egresos.csv', csv, 'text/csv;charset=utf-8;');
+        showToast('Reporte de egresos exportado en CSV');
+      };
+
+      window.exportBackupJSON = function() {
+        downloadBlob('toros-academy-respaldo.json', JSON.stringify(state.db, null, 2), 'application/json');
+        showToast('Respaldo JSON descargado');
+      };
+
+      window.importBackupJSON = function(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.players)) throw new Error('Formato inválido');
+            state.db = Object.assign(getDefaultDB(), parsed);
+            state.db.config = Object.assign(getDefaultConfig(), parsed.config || {});
+            saveState();
+            updateHeaderLogoAndPWA();
+            renderAll();
+            showToast('Respaldo importado correctamente');
+          } catch (e) {
+            showToast('Error al importar JSON: ' + e.message);
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      };
+
+      // Exponer funciones internas usadas desde onclick
+      window.pushToFirebase = pushToFirebase;
+      window.pullFromFirebase = pullFromFirebase;
+      window.state = state;
+      window.renderAll = renderAll;
+
+      // =========================================================================
+      // RENDER PRINCIPAL E INICIALIZACIÓN
+      // =========================================================================
+      function renderAll() {
+        renderNavigation();
+        const root = document.getElementById('app-root');
+        if (!root) return;
+        let html = '';
+        switch (state.tab) {
+          case 'dashboard': html = renderDashboard(); break;
+          case 'players': html = renderPlayers(); break;
+          case 'payments': html = renderPayments(); break;
+          case 'coach': html = renderCoach(); break;
+          case 'reglamento': html = renderReglamento(); break;
+          case 'parent': html = renderParentPortal(); break;
+          case 'config': html = renderConfig(); break;
+          default: html = renderDashboard();
+        }
+        root.innerHTML = html;
+        if (state.tab === 'reglamento') {
+          setTimeout(initSignaturePad, 30);
+        }
+      }
+
+      // Arranque seguro
+      try {
+        loadState();
+        applyUrlParams();
+        updateHeaderLogoAndPWA();
+        renderAll();
+        autoDetectBundledLogo();
+        startAutoSyncLoop();
+      } catch (err) {
+        const root = document.getElementById('app-root');
+        if (root) {
+          root.innerHTML = `<div class="card"><h3 style="color:#fca5a5;">Error al inicializar</h3><p style="font-size:13px;margin-top:6px;">${escapeHTML(err.message)}</p></div>`;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
