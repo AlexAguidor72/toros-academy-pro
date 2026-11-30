@@ -1,0 +1,25 @@
+{
+  "name": "Toros Academy Pro — Toros de Tequisquiapan",
+  "short_name": "Toros Academy",
+  "description": "Gestión integral de la Academia de Flag Football Toros de Tequisquiapan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0c10",
+  "theme_color": "#552583",
+  "icons": [
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
