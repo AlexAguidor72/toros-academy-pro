@@ -518,7 +518,7 @@
           </div>
           <div class="brand-titles">
             <h1 id="header-app-title">TOROS ACADEMY <span>PRO</span></h1>
-            <p id="header-app-subtitle">Academia de Flag Football Toros de Tequisquiapan</p>
+            <p id="header-app-subtitle">Academia de Flag Football Toros de Tequisquiapan • v2.2</p>
           </div>
           <button type="button" id="upload-logo-btn" onclick="triggerLogoUpload()" class="btn btn-secondary btn-sm">
             Cargar Logo Original
@@ -806,6 +806,8 @@
               accessPin: '4821',
               name: 'Mateo Hernández Ramírez',
               curp: 'HERM140512HQTRR09',
+              joinDate: today,
+              playerPhone: '',
               category: 'U12',
               jersey: '12',
               position: 'QB / WR',
@@ -831,6 +833,8 @@
               accessPin: '7394',
               name: 'Sofía Valentina Mendoza Cruz',
               curp: 'MECS120918MQTRN04',
+              joinDate: today,
+              playerPhone: '',
               category: 'U14',
               jersey: '07',
               position: 'WR / DB',
@@ -856,6 +860,8 @@
               accessPin: '6158',
               name: 'Diego Emiliano Trejo Olvera',
               curp: 'TEOD160322HQTRL01',
+              joinDate: today,
+              playerPhone: '',
               category: 'U10',
               jersey: '24',
               position: 'RB / Rush',
@@ -1859,6 +1865,7 @@
                               <strong>${escapeHTML(p.name)}</strong> ${capCount > 0 ? `<span class="badge badge-amber" title="Veces elegido capitán">⭐ ${capCount}</span>` : ''}
                               <div style="font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono);">
                                 ${escapeHTML(p.id)} • ${escapeHTML(p.curp)}
+                                ${p.joinDate ? ` • Ingreso: ${escapeHTML(p.joinDate)}` : ''}
                                 ${state.role === 'admin' ? ` • <span style="color:#c084fc;font-weight:700;">PIN: ${escapeHTML(p.accessPin || '----')}</span>` : ''}
                               </div>
                             </div>
@@ -1874,7 +1881,8 @@
                         </td>
                         <td>
                           <div style="font-size:12.5px;">${escapeHTML(p.tutorName)}</div>
-                          <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(p.tutorPhone)}</div>
+                          <div style="font-size:11.5px;color:var(--text-muted);">Tutor: ${escapeHTML(p.tutorPhone)}</div>
+                          ${p.playerPhone ? `<div style="font-size:11.5px;color:#86efac;">Jugador WA: ${escapeHTML(p.playerPhone)}</div>` : ''}
                         </td>
                         <td>${paymentBadge(p.paymentStatus)}</td>
                         <td>
@@ -1903,7 +1911,7 @@
         openModal(`
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
-              <h3 class="section-title" style="font-size:20px;">${p ? 'Editar Jugador ' + escapeHTML(p.id) : 'Nuevo Jugador'}</h3>
+              <h3 class="section-title" style="font-size:20px;">${p ? 'Editar Jugador ' + escapeHTML(p.id) : 'Nuevo Jugador'} <span style="font-size:11px;color:var(--toro-accent);vertical-align:middle;">v2.2</span></h3>
               <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
             </div>
             <form onsubmit="savePlayer(event, '${p ? p.id : ''}')" style="display:flex;flex-direction:column;gap:10px;">
@@ -1915,6 +1923,17 @@
                 <div>
                   <label class="label">CURP (calcula categoría automático)</label>
                   <input type="text" name="curp" class="input" required maxlength="18" style="text-transform:uppercase;font-family:var(--font-mono);" value="${p ? escapeHTML(p.curp) : ''}" oninput="onCurpInputChange(this.value)" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label class="label">📅 Fecha de Ingreso</label>
+                  <input type="date" name="joinDate" class="input" required value="${p && p.joinDate ? escapeHTML(p.joinDate) : todayISO()}" />
+                </div>
+                <div>
+                  <label class="label">📲 WhatsApp del Jugador</label>
+                  <input type="tel" name="playerPhone" class="input" value="${p ? escapeHTML(p.playerPhone || '') : ''}" placeholder="10 dígitos (opcional)" />
                 </div>
               </div>
 
@@ -2044,6 +2063,8 @@
         Object.assign(baseObj, {
           name: String(fd.get('name') || '').trim(),
           curp: String(fd.get('curp') || '').trim().toUpperCase(),
+          joinDate: String(fd.get('joinDate') || todayISO()),
+          playerPhone: String(fd.get('playerPhone') || '').trim(),
           category: String(fd.get('category') || 'U12'),
           jersey: String(fd.get('jersey') || '').trim(),
           position: String(fd.get('position') || '').trim(),
@@ -2164,7 +2185,7 @@
             <div style="display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <a href="${buildWhatsAppUrl(p.tutorPhone || '', msgParent)}" target="_blank" rel="noopener" class="btn btn-success btn-sm" style="flex:1;">📲 Enviar Acceso Papás (WhatsApp)</a>
-                <a href="${buildWhatsAppUrl(p.tutorPhone || '', msgPlayer)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">⚡ Enviar Acceso Jugador (WhatsApp)</a>
+                <a href="${buildWhatsAppUrl(p.playerPhone || p.tutorPhone || '', msgPlayer)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="flex:1;">⚡ Enviar Acceso Jugador (WhatsApp)</a>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:4px;">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="copyPlayerAccessText('${p.id}')">📋 Copiar Matrícula y PIN</button>
@@ -2270,7 +2291,7 @@
                 </div>
               </div>
               <div style="text-align:right;font-size:11px;color:#475569;">
-                <strong>Tequisquiapan, Qro.</strong><br/>Fecha: ${todayISO()}<br/>Matrícula: <strong>${escapeHTML(p.id)}</strong>
+                <strong>Tequisquiapan, Qro.</strong><br/>Ingreso: ${escapeHTML(p.joinDate || todayISO())}<br/>Matrícula: <strong>${escapeHTML(p.id)}</strong>
               </div>
             </div>
 
@@ -3944,8 +3965,8 @@
       }
 
       window.exportPlayersCSV = function() {
-        const rows = [['Matricula', 'PIN_Acceso', 'Nombre', 'CURP', 'Categoria', 'Jersey', 'Posicion', 'TallaTAT', 'EstatusTAT', 'Tutor', 'Telefono', 'Pago']];
-        (state.db.players || []).forEach(p => rows.push([p.id, p.accessPin || '', p.name, p.curp, p.category, p.jersey, p.position, p.tatSize, p.tatStatus, p.tutorName, p.tutorPhone, p.paymentStatus]));
+        const rows = [['Matricula', 'PIN_Acceso', 'Fecha_Ingreso', 'Nombre', 'CURP', 'WhatsApp_Jugador', 'Categoria', 'Jersey', 'Posicion', 'TallaTAT', 'EstatusTAT', 'Tutor', 'Telefono_Tutor', 'Pago']];
+        (state.db.players || []).forEach(p => rows.push([p.id, p.accessPin || '', p.joinDate || '', p.name, p.curp, p.playerPhone || '', p.category, p.jersey, p.position, p.tatSize, p.tatStatus, p.tutorName, p.tutorPhone, p.paymentStatus]));
         const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\n');
         downloadFile(csv, 'toros-roster-' + todayISO() + '.csv', 'text/csv;charset=utf-8;');
         showToast('Roster CSV exportado');
