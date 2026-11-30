@@ -1119,6 +1119,25 @@
         if (state.db.logoDataUrl) {
           const fav = document.getElementById('dynamic-favicon');
           if (fav) fav.href = state.db.logoDataUrl;
+        }
+        try {
+          const manifestObj = {
+            name: state.db.config.academyName || 'Toros Academy Pro',
+            short_name: 'Toros Academy',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#0c0c10',
+            theme_color: '#552583',
+            icons: state.db.logoDataUrl ? [{ src: state.db.logoDataUrl, sizes: '192x192', type: 'image/png' }] : []
+          };
+          const manifestLink = document.getElementById('dynamic-manifest');
+          if (manifestLink) {
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+            manifestLink.href = URL.createObjectURL(blob);
+          }
+        } catch (e) {}
+      }
+
       function cleanExistingLogoIfNeeded() {
         if (!state.db.logoDataUrl) return;
         const img = new Image();
