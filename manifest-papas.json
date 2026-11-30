@@ -1,0 +1,32 @@
+{
+  "id": "./?app=papas",
+  "name": "Toros Academy — Papás",
+  "short_name": "Toros Papás",
+  "description": "Portal de Padres de Familia, Pagos, Recibos y Documentos — Toros de Tequisquiapan",
+  "start_url": "./?app=papas",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0c10",
+  "theme_color": "#552583",
+  "icons": [
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}

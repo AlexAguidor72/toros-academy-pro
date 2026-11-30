@@ -8,7 +8,32 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Toros Academy" />
   <title>Toros Academy Pro — Toros de Tequisquiapan</title>
-  <link id="dynamic-manifest" rel="manifest" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="./manifest.json" />
+  <script>
+    (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var app = (params.get('app') || params.get('modo') || '').toLowerCase();
+        var map = {
+          admin: { href: './manifest-admin.json', title: 'Toros Admin' },
+          coach: { href: './manifest-coach.json', title: 'Toros Coach' },
+          jugador: { href: './manifest-jugador.json', title: 'Toros Jugador' },
+          player: { href: './manifest-jugador.json', title: 'Toros Jugador' },
+          papas: { href: './manifest-papas.json', title: 'Toros Papás' },
+          padres: { href: './manifest-papas.json', title: 'Toros Papás' },
+          parent: { href: './manifest-papas.json', title: 'Toros Papás' }
+        };
+        if (map[app]) {
+          var link = document.getElementById('dynamic-manifest');
+          if (link) link.setAttribute('href', map[app].href);
+          var metaTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+          if (metaTitle) metaTitle.setAttribute('content', map[app].title);
+          document.title = map[app].title + ' — Toros de Tequisquiapan';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="apple-touch-icon" href="./logo-toros.jpg" />
   <link id="dynamic-favicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23552583'/><text x='50' y='66' font-size='54' font-family='Arial Black,sans-serif' font-weight='900' fill='white' text-anchor='middle'>T</text></svg>" />
   <style>
     :root {
@@ -493,10 +518,10 @@
             </div>
           </div>
           <div class="brand-titles">
-            <h1>TOROS ACADEMY <span>PRO</span></h1>
-            <p>Academia de Flag Football Toros de Tequisquiapan</p>
+            <h1 id="header-app-title">TOROS ACADEMY <span>PRO</span></h1>
+            <p id="header-app-subtitle">Academia de Flag Football Toros de Tequisquiapan</p>
           </div>
-          <button type="button" onclick="triggerLogoUpload()" class="btn btn-secondary btn-sm">
+          <button type="button" id="upload-logo-btn" onclick="triggerLogoUpload()" class="btn btn-secondary btn-sm">
             Cargar Logo Original
           </button>
           <input type="file" id="global-logo-input" accept="image/png,image/jpeg,image/webp" onchange="handleLogoFile(event)" style="display:none" />
@@ -509,9 +534,10 @@
             <button type="button" class="btn btn-primary btn-xs" id="install-pwa-btn" onclick="handleInstallClick()" title="Instalar en teléfono, tablet o PC">📲 Instalar</button>
           </div>
           <div class="role-switcher" id="role-switcher-box" role="tablist" aria-label="Selector de rol">
-            <button type="button" class="role-btn active" id="role-admin" onclick="setRole('admin')">Dirección / Admin</button>
-            <button type="button" class="role-btn" id="role-coach" onclick="setRole('coach')">Coach en Cancha</button>
-            <button type="button" class="role-btn" id="role-parent" onclick="setRole('parent')">Portal Padres / Jugador</button>
+            <button type="button" class="role-btn active" id="role-admin" onclick="setRole('admin')">Admin</button>
+            <button type="button" class="role-btn" id="role-coach" onclick="setRole('coach')">Coach</button>
+            <button type="button" class="role-btn" id="role-player" onclick="setRole('player')">Jugador</button>
+            <button type="button" class="role-btn" id="role-parent" onclick="setRole('parent')">Papás</button>
           </div>
         </div>
       </div>
@@ -534,6 +560,7 @@
 
       const STORAGE_KEY = 'toros_academy_tequisquiapan_v10';
       const FB_CONFIG_KEY = 'toros_academy_fb_cfg_v1';
+      const MEMBER_KEY = 'toros_academy_member_id_v1';
       let memoryFallback = null;
       let memoryFbFallback = null;
       let deferredInstallPrompt = null;
@@ -551,7 +578,7 @@
         },
         set(val, key = STORAGE_KEY) {
           if (key === FB_CONFIG_KEY) memoryFbFallback = val;
-          else memoryFallback = val;
+          else if (key === STORAGE_KEY) memoryFallback = val;
           try {
             window.localStorage.setItem(key, val);
           } catch (e) {}
@@ -761,7 +788,22 @@
           notices: [
             { id: 'AV-1', date: today, title: 'Jornada Oficial Liga TNT FlagZone', body: 'Cita 30 minutos antes con uniforme morado oficial TAT, protector bucal e hidratación.' },
             { id: 'AV-2', date: yesterday, title: 'Entrega de Expedientes y Firma de Reglamento', body: 'Recordamos a padres de familia firmar el Reglamento Interno digital desde la app o en mesa de registro.' }
-          ]
+          ],
+          practices: [
+            {
+              id: 'PRAC-1',
+              date: today,
+              category: 'ALL',
+              title: 'Fundamentos de Cobertura Zona y Rutas Cortas',
+              focus: 'Timing QB-WR y reacción defensiva en 5v5',
+              notes: '1) Calentamiento dinámico 15 min. 2) Drills de jalón de banderas 20 min. 3) Árbol de rutas Slant/Out/Hitch 25 min. 4) Scrimmage situacional.',
+              attachmentDataUrl: '',
+              attachmentName: '',
+              attachmentType: '',
+              createdBy: 'Coach Rogelio Alejandro Aguirre Dorantes'
+            }
+          ],
+          matches: []
         };
       }
 
@@ -769,13 +811,17 @@
       const state = {
         role: 'admin',
         tab: 'dashboard',
-        lockedParentMode: false,
+        lockedAppRole: null, // 'admin' | 'coach' | 'player' | 'parent' cuando se abre con ?app=
+        pinVerifiedForSession: false,
         searchQuery: '',
         categoryFilter: 'ALL',
         payFilter: 'ALL',
         attendanceDate: new Date().toISOString().split('T')[0],
         coachSubTab: 'attendance',
+        practiceFilterCat: 'ALL',
+        practiceDraftMedia: { dataUrl: '', name: '', type: '' },
         parentPlayerId: 'TOR-001',
+        playerPortalId: 'TOR-001',
         reglamentoPlayerId: 'TOR-001',
         timer: { running: false, elapsedMs: 0, startTs: 0, laps: [] },
         formMedia: { photo: '', idDocument: '' },
@@ -785,7 +831,8 @@
           date: new Date().toISOString().split('T')[0],
           time: '09:00',
           venue: 'Campo Deportivo Tequisquiapan',
-          selectedIds: []
+          selectedIds: [],
+          captainIds: []
         },
         expenseReport: {
           from: '',
@@ -795,6 +842,13 @@
         },
         fb: getDefaultFirebaseCfg(),
         db: getDefaultDB()
+      };
+
+      const APP_EDITION_META = {
+        admin: { title: 'TOROS <span>ADMIN</span>', subtitle: 'Panel de Dirección y Tesorería', shortName: 'Toros Admin', param: 'admin' },
+        coach: { title: 'TOROS <span>COACH</span>', subtitle: 'Operación en Cancha y Convocatorias', shortName: 'Toros Coach', param: 'coach' },
+        player: { title: 'TOROS <span>JUGADOR</span>', subtitle: 'Perfil Deportivo, Combine y Credencial QR', shortName: 'Toros Jugador', param: 'jugador' },
+        parent: { title: 'TOROS <span>PAPÁS</span>', subtitle: 'Portal de Padres, Pagos y Expediente', shortName: 'Toros Papás', param: 'papas' }
       };
 
       // =========================================================================
@@ -907,6 +961,24 @@
         return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
       }
 
+      function copyTextToClipboard(text, toastMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
+        } else {
+          fallbackCopy(text, toastMsg);
+        }
+      }
+
+      function fallbackCopy(text, toastMsg) {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+        showToast(toastMsg);
+      }
+
       function downloadBlob(filename, content, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
@@ -990,7 +1062,6 @@
           const imgData = ctx.getImageData(0, 0, w, h);
           const data = imgData.data;
 
-          // Detectar si las esquinas exteriores tienen fondo blanco o negro sólido
           const corners = [
             0,
             (w - 1) * 4,
@@ -1053,7 +1124,6 @@
             enqueue(x, y - 1);
           }
 
-          // Suavizar 1px de borde residual junto a los píxeles eliminados
           if (removeLight) {
             for (let y = 1; y < h - 1; y++) {
               for (let x = 1; x < w - 1; x++) {
@@ -1080,7 +1150,6 @@
 
           ctx.putImageData(imgData, 0, 0);
 
-          // Recortar márgenes transparentes sobrantes alrededor del escudo
           let minX = w, minY = h, maxX = 0, maxY = 0;
           for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
@@ -1120,22 +1189,17 @@
           const fav = document.getElementById('dynamic-favicon');
           if (fav) fav.href = state.db.logoDataUrl;
         }
-        try {
-          const manifestObj = {
-            name: state.db.config.academyName || 'Toros Academy Pro',
-            short_name: 'Toros Academy',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#0c0c10',
-            theme_color: '#552583',
-            icons: state.db.logoDataUrl ? [{ src: state.db.logoDataUrl, sizes: '192x192', type: 'image/png' }] : []
-          };
-          const manifestLink = document.getElementById('dynamic-manifest');
-          if (manifestLink) {
-            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-            manifestLink.href = URL.createObjectURL(blob);
-          }
-        } catch (e) {}
+        const meta = APP_EDITION_META[state.lockedAppRole || state.role];
+        if (meta && state.lockedAppRole) {
+          const h1 = document.getElementById('header-app-title');
+          const sub = document.getElementById('header-app-subtitle');
+          if (h1) h1.innerHTML = meta.title;
+          if (sub) sub.textContent = meta.subtitle;
+        }
+        const uploadBtn = document.getElementById('upload-logo-btn');
+        if (uploadBtn) {
+          uploadBtn.style.display = state.role === 'admin' ? '' : 'none';
+        }
       }
 
       function cleanExistingLogoIfNeeded() {
@@ -1230,8 +1294,14 @@
           }
         } catch (e) {}
 
-        if (state.db.players.length > 0) {
+        const savedMember = SafeStorage.get(MEMBER_KEY);
+        if (savedMember && state.db.players.some(p => p.id === savedMember)) {
+          state.parentPlayerId = savedMember;
+          state.playerPortalId = savedMember;
+          state.reglamentoPlayerId = savedMember;
+        } else if (state.db.players.length > 0) {
           state.parentPlayerId = state.db.players[0].id;
+          state.playerPortalId = state.db.players[0].id;
           state.reglamentoPlayerId = state.db.players[0].id;
         }
       }
@@ -1294,9 +1364,10 @@
             if (!silent || (remote.updatedAt && remote.updatedAt > (state.db.updatedAt || 0))) {
               state.db = Object.assign(getDefaultDB(), remote);
               state.db.config = Object.assign(getDefaultConfig(), remote.config || {});
-              if (state.db.players.length > 0 && !state.db.players.some(p => p.id === state.parentPlayerId)) {
-                state.parentPlayerId = state.db.players[0].id;
-                state.reglamentoPlayerId = state.db.players[0].id;
+              if (state.db.players.length > 0) {
+                if (!state.db.players.some(p => p.id === state.parentPlayerId)) state.parentPlayerId = state.db.players[0].id;
+                if (!state.db.players.some(p => p.id === state.playerPortalId)) state.playerPortalId = state.db.players[0].id;
+                if (!state.db.players.some(p => p.id === state.reglamentoPlayerId)) state.reglamentoPlayerId = state.db.players[0].id;
               }
               applyUrlParams();
               SafeStorage.set(JSON.stringify(state.db), STORAGE_KEY);
@@ -1339,7 +1410,7 @@
       };
 
       // =========================================================================
-      // PWA INSTALL & PARÁMETROS URL (MODO PADRES DIRECTO)
+      // PWA INSTALL & PARÁMETROS URL (4 APPS INSTALABLES POR ROL)
       // =========================================================================
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
@@ -1352,19 +1423,20 @@
           deferredInstallPrompt.userChoice.finally(() => { deferredInstallPrompt = null; });
           return;
         }
+        const ed = APP_EDITION_META[state.lockedAppRole || state.role] || APP_EDITION_META.admin;
         openModal(`
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <h3 class="section-title" style="font-size:20px;">Instalar Toros Academy Pro</h3>
+              <h3 class="section-title" style="font-size:20px;">Instalar ${escapeHTML(ed.shortName)}</h3>
               <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
             </div>
             <p style="font-size:13px;color:var(--text-muted);">
-              Esta app funciona como aplicación nativa (PWA) en Android, iPhone, iPad y computadoras:
+              Estás instalando la edición <strong style="color:#fff;">${escapeHTML(ed.shortName)}</strong> (${escapeHTML(ed.subtitle)}) en tu dispositivo:
             </p>
             <div class="grid-2">
               <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;font-size:12.5px;">
                 <strong style="color:var(--toro-accent);">Android / Chrome / Edge</strong>
-                <p style="margin-top:6px;color:#cbd5e1;">Toca el menú <strong>⋮</strong> en la esquina superior derecha y selecciona <strong>"Agregar a la pantalla principal"</strong> o <strong>"Instalar aplicación"</strong>.</p>
+                <p style="margin-top:6px;color:#cbd5e1;">Toca el menú <strong>⋮</strong> en la esquina superior derecha y selecciona <strong>"Instalar aplicación"</strong> (evita "Crear acceso directo" para que no salga el minilogo de Chrome).</p>
               </div>
               <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;font-size:12.5px;">
                 <strong style="color:var(--toro-accent);">iPhone / iPad (Safari)</strong>
@@ -1381,25 +1453,46 @@
       function applyUrlParams() {
         try {
           const params = new URLSearchParams(window.location.search);
-          const modo = params.get('modo');
+          const appParam = (params.get('app') || params.get('modo') || '').toLowerCase();
           const mat = params.get('m');
-          if (mat && state.db.players.some(p => p.id.toUpperCase() === mat.toUpperCase())) {
+          if (mat) {
             const found = state.db.players.find(p => p.id.toUpperCase() === mat.toUpperCase());
-            state.parentPlayerId = found.id;
-            state.reglamentoPlayerId = found.id;
+            if (found) {
+              state.parentPlayerId = found.id;
+              state.playerPortalId = found.id;
+              state.reglamentoPlayerId = found.id;
+              SafeStorage.set(found.id, MEMBER_KEY);
+            }
           }
-          if (modo === 'padres') {
-            state.lockedParentMode = true;
-            state.role = 'parent';
-            state.tab = 'parent';
+
+          const roleMap = {
+            admin: 'admin',
+            coach: 'coach',
+            jugador: 'player',
+            player: 'player',
+            papas: 'parent',
+            padres: 'parent',
+            parent: 'parent'
+          };
+
+          if (roleMap[appParam]) {
+            const targetRole = roleMap[appParam];
+            state.lockedAppRole = targetRole;
+            state.role = targetRole;
+            const allowed = ROLE_TABS[targetRole] || ROLE_TABS.admin;
+            if (!allowed.some(t => t.id === state.tab)) {
+              state.tab = allowed[0].id;
+            }
             const sw = document.getElementById('role-switcher-box');
-            if (sw) sw.style.display = 'none';
+            if (sw && targetRole !== 'admin') {
+              sw.style.display = 'none';
+            }
           }
         } catch (e) {}
       }
 
       // =========================================================================
-      // NAVEGACIÓN Y ROLES (CON BLOQUEO OPCIONAL POR PIN)
+      // NAVEGACIÓN Y ROLES (4 PERFILES + BLOQUEO POR PIN)
       // =========================================================================
       const ROLE_TABS = {
         admin: [
@@ -1408,12 +1501,17 @@
           { id: 'payments', label: 'Tesorería y Egresos', icon: '💳' },
           { id: 'coach', label: 'Asistencia y Cancha', icon: '⏱️' },
           { id: 'reglamento', label: 'Reglamento', icon: '📜' },
-          { id: 'parent', label: 'Portal Padres', icon: '👨‍👩‍👧' },
+          { id: 'player_portal', label: 'Portal Jugador', icon: '⚡' },
+          { id: 'parent', label: 'Portal Papás', icon: '👨‍👩‍👧' },
           { id: 'config', label: 'Config. y Firebase', icon: '⚙️' }
         ],
         coach: [
           { id: 'coach', label: 'Asistencia y Cancha', icon: '⏱️' },
           { id: 'players', label: 'Roster', icon: '🏈' },
+          { id: 'reglamento', label: 'Reglamento', icon: '📜' }
+        ],
+        player: [
+          { id: 'player_portal', label: 'Mi Perfil', icon: '⚡' },
           { id: 'reglamento', label: 'Reglamento', icon: '📜' }
         ],
         parent: [
@@ -1428,12 +1526,13 @@
         if (!allowed.some(t => t.id === state.tab)) {
           state.tab = allowed[0].id;
         }
+        updateHeaderLogoAndPWA();
         renderAll();
       }
 
       window.setRole = function(newRole) {
-        if (state.lockedParentMode && newRole !== 'parent') return;
-        if (state.db.config.requirePin && newRole !== 'parent' && newRole !== state.role) {
+        if (state.lockedAppRole && state.lockedAppRole !== 'admin' && newRole !== state.lockedAppRole) return;
+        if (state.db.config.requirePin && (newRole === 'admin' || newRole === 'coach') && newRole !== state.role) {
           const expected = newRole === 'admin' ? state.db.config.adminPin : state.db.config.coachPin;
           openModal(`
             <form onsubmit="verifyRolePin(event, '${newRole}', '${escapeHTML(expected)}')" style="display:flex;flex-direction:column;gap:12px;">
@@ -1460,9 +1559,23 @@
         e.preventDefault();
         const val = String(new FormData(e.target).get('pin') || '').trim();
         if (val === expected) {
+          state.pinVerifiedForSession = true;
           closeModal();
           applyRoleSwitch(newRole);
           showToast('Acceso concedido');
+        } else {
+          showToast('PIN incorrecto');
+        }
+      };
+
+      window.unlockSessionPin = function(e) {
+        e.preventDefault();
+        const val = String(new FormData(e.target).get('pin') || '').trim();
+        const expected = state.role === 'admin' ? state.db.config.adminPin : state.db.config.coachPin;
+        if (val === expected) {
+          state.pinVerifiedForSession = true;
+          showToast('Sesión desbloqueada');
+          renderAll();
         } else {
           showToast('PIN incorrecto');
         }
@@ -1475,7 +1588,7 @@
       };
 
       function renderNavigation() {
-        ['admin', 'coach', 'parent'].forEach(r => {
+        ['admin', 'coach', 'player', 'parent'].forEach(r => {
           const btn = document.getElementById('role-' + r);
           if (btn) btn.classList.toggle('active', state.role === r);
         });
@@ -1632,7 +1745,7 @@
         });
         saveState();
         closeModal();
-        showToast('Aviso publicado en el Portal Padres');
+        showToast('Aviso publicado en Portal Jugadores y Papás');
         renderAll();
       };
 
@@ -2886,8 +2999,27 @@
 
       window.toggleCallupPlayer = function(id) {
         const idx = state.callup.selectedIds.indexOf(id);
-        if (idx >= 0) state.callup.selectedIds.splice(idx, 1);
-        else state.callup.selectedIds.push(id);
+        if (idx >= 0) {
+          state.callup.selectedIds.splice(idx, 1);
+          const cIdx = state.callup.captainIds.indexOf(id);
+          if (cIdx >= 0) state.callup.captainIds.splice(cIdx, 1);
+        } else {
+          state.callup.selectedIds.push(id);
+        }
+        renderAll();
+      };
+
+      window.toggleMatchCaptain = function(id) {
+        if (!Array.isArray(state.callup.captainIds)) state.callup.captainIds = [];
+        const idx = state.callup.captainIds.indexOf(id);
+        if (idx >= 0) {
+          state.callup.captainIds.splice(idx, 1);
+        } else {
+          state.callup.captainIds.push(id);
+          if (!state.callup.selectedIds.includes(id)) {
+            state.callup.selectedIds.push(id);
+          }
+        }
         renderAll();
       };
 
@@ -2895,19 +3027,80 @@
         state.callup.selectedIds = state.db.players
           .filter(p => (state.callup.category === 'ALL' || p.category === state.callup.category) && p.paymentStatus !== 'adeudo')
           .map(p => p.id);
+        state.callup.captainIds = (state.callup.captainIds || []).filter(id => state.callup.selectedIds.includes(id));
         renderAll();
       };
 
-      window.shareCallupWhatsApp = function() {
+      window.saveMatchCallup = function() {
         const c = state.callup;
-        const selected = state.db.players.filter(p => c.selectedIds.includes(p.id));
-        if (selected.length === 0) {
+        if (!c.opponent || !c.opponent.trim()) {
+          showToast('Escribe el nombre del partido o rival');
+          return;
+        }
+        if (c.selectedIds.length === 0) {
           showToast('Selecciona al menos un jugador convocado');
           return;
         }
-        const text = `🏈 CONVOCATORIA OFICIAL — TOROS DE TEQUISQUIAPAN\nPartido: ${c.opponent}\nFecha: ${c.date} • Cita: ${c.time} hrs\nSede: ${c.venue}\n\nConvocados (${selected.length}):\n` +
-          selected.map((p, i) => `${i + 1}. #${p.jersey} ${p.name} (${p.category})`).join('\n') +
+        if (!Array.isArray(state.db.matches)) state.db.matches = [];
+        const matchObj = {
+          id: 'PAR-' + Date.now(),
+          opponent: c.opponent.trim(),
+          category: c.category || 'ALL',
+          date: c.date,
+          time: c.time,
+          venue: c.venue.trim(),
+          selectedIds: c.selectedIds.slice(),
+          captainIds: (c.captainIds || []).slice()
+        };
+        state.db.matches.unshift(matchObj);
+        saveState();
+        showToast('Partido y capitanes guardados en la nube');
+        renderAll();
+      };
+
+      window.loadMatchIntoCallup = function(matchId) {
+        const m = (state.db.matches || []).find(x => x.id === matchId);
+        if (!m) return;
+        state.callup = {
+          category: m.category || 'ALL',
+          opponent: m.opponent || '',
+          date: m.date || '',
+          time: m.time || '09:00',
+          venue: m.venue || '',
+          selectedIds: (m.selectedIds || []).slice(),
+          captainIds: (m.captainIds || []).slice()
+        };
+        showToast('Partido cargado en el editor');
+        renderAll();
+      };
+
+      window.deleteSavedMatch = function(matchId) {
+        state.db.matches = (state.db.matches || []).filter(x => x.id !== matchId);
+        saveState();
+        showToast('Partido eliminado del historial');
+        renderAll();
+      };
+
+      function buildCallupMessage(matchData) {
+        const selected = state.db.players.filter(p => (matchData.selectedIds || []).includes(p.id));
+        const captains = state.db.players.filter(p => (matchData.captainIds || []).includes(p.id));
+        const capBlock = captains.length > 0
+          ? `\n⭐ CAPITANES DEL PARTIDO:\n` + captains.map(p => `• #${p.jersey} ${p.name} (${p.category})`).join('\n') + `\n`
+          : '';
+        return `🏈 CONVOCATORIA OFICIAL — TOROS DE TEQUISQUIAPAN\nPartido: ${matchData.opponent}\nCategoría: ${matchData.category === 'ALL' ? 'Todas' : matchData.category}\nFecha: ${matchData.date} • Cita: ${matchData.time} hrs\nSede: ${matchData.venue}${capBlock}\nConvocados (${selected.length}):\n` +
+          selected.map((p, i) => `${i + 1}. ${(matchData.captainIds || []).includes(p.id) ? '⭐ ' : ''}#${p.jersey} ${p.name} (${p.category})`).join('\n') +
           `\n\nPresentarse con uniforme oficial TAT, protector bucal e hidratación.`;
+      }
+
+      window.shareCallupWhatsApp = function(matchId) {
+        const matchData = matchId
+          ? (state.db.matches || []).find(x => x.id === matchId)
+          : state.callup;
+        if (!matchData || !(matchData.selectedIds || []).length) {
+          showToast('Selecciona al menos un jugador convocado');
+          return;
+        }
+        const text = buildCallupMessage(matchData);
         if (navigator.share) {
           navigator.share({ title: 'Convocatoria Toros', text }).catch(() => {
             window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
@@ -2917,23 +3110,130 @@
         }
       };
 
+      // SUBIR Y GESTIONAR PRÁCTICAS DEL COACH
+      window.handlePracticeFileUpload = function(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const preview = document.getElementById('practice-file-preview');
+        if (file.type.startsWith('image/')) {
+          compressImageFile(file, 960, 0.8, (dataUrl) => {
+            state.practiceDraftMedia = { dataUrl, name: file.name, type: 'image' };
+            if (preview) {
+              preview.innerHTML = `<img src="${dataUrl}" style="max-height:110px;border-radius:8px;border:1px solid var(--toro-accent);object-fit:contain;" /><div style="font-size:11px;color:#86efac;margin-top:4px;">✅ Imagen lista: ${escapeHTML(file.name)}</div>`;
+            }
+          });
+        } else if (file.type === 'application/pdf') {
+          if (file.size > 900 * 1024) {
+            showToast('El PDF supera 900 KB. Comprímelo o súbelo como imagen para sincronizar rápido.');
+            event.target.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            state.practiceDraftMedia = { dataUrl: ev.target.result, name: file.name, type: 'pdf' };
+            if (preview) {
+              preview.innerHTML = `<span class="badge badge-green">📄 PDF listo: ${escapeHTML(file.name)}</span>`;
+            }
+          };
+          reader.readAsDataURL(file);
+        } else {
+          showToast('Formato no soportado. Usa imagen (JPG/PNG) o PDF.');
+          event.target.value = '';
+        }
+      };
+
+      window.submitPracticeForm = function(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (!Array.isArray(state.db.practices)) state.db.practices = [];
+        const practiceObj = {
+          id: 'PRAC-' + Date.now(),
+          date: fd.get('date') || new Date().toISOString().split('T')[0],
+          category: fd.get('category') || 'ALL',
+          title: String(fd.get('title') || '').trim(),
+          focus: String(fd.get('focus') || '').trim(),
+          notes: String(fd.get('notes') || '').trim(),
+          attachmentDataUrl: state.practiceDraftMedia.dataUrl || '',
+          attachmentName: state.practiceDraftMedia.name || '',
+          attachmentType: state.practiceDraftMedia.type || '',
+          createdBy: state.db.config.headCoachName
+        };
+        state.db.practices.unshift(practiceObj);
+        state.practiceDraftMedia = { dataUrl: '', name: '', type: '' };
+        saveState();
+        showToast('Práctica subida y sincronizada');
+        renderAll();
+      };
+
+      window.deletePractice = function(id) {
+        state.db.practices = (state.db.practices || []).filter(p => p.id !== id);
+        saveState();
+        showToast('Práctica eliminada');
+        renderAll();
+      };
+
+      window.openPracticeViewerModal = function(id) {
+        const pr = (state.db.practices || []).find(x => x.id === id);
+        if (!pr) return;
+        openModal(`
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                  <span class="badge badge-purple">${escapeHTML(pr.date)}</span>
+                  <span class="badge badge-green">${pr.category === 'ALL' ? 'Todas las categorías' : 'Categoría ' + escapeHTML(pr.category)}</span>
+                </div>
+                <h3 class="section-title" style="font-size:20px;">${escapeHTML(pr.title)}</h3>
+                ${pr.focus ? `<div style="font-size:12.5px;color:#c084fc;margin-top:2px;">Objetivo: ${escapeHTML(pr.focus)}</div>` : ''}
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            ${pr.notes ? `
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;font-size:13px;white-space:pre-line;color:#e2e8f0;">
+                ${escapeHTML(pr.notes)}
+              </div>
+            ` : ''}
+            ${pr.attachmentDataUrl && pr.attachmentType === 'image' ? `
+              <div style="text-align:center;">
+                <img src="${pr.attachmentDataUrl}" alt="${escapeHTML(pr.title)}" style="width:100%;max-height:60vh;object-fit:contain;border-radius:10px;border:1px solid var(--border-color);background:#000;" />
+              </div>
+            ` : ''}
+            ${pr.attachmentDataUrl && pr.attachmentType === 'pdf' ? `
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span>📄 Archivo adjunto: <strong>${escapeHTML(pr.attachmentName || 'Practica.pdf')}</strong></span>
+                <a href="${pr.attachmentDataUrl}" download="${escapeHTML(pr.attachmentName || 'practica-toros.pdf')}" class="btn btn-primary btn-sm">Descargar PDF</a>
+              </div>
+            ` : ''}
+            <div style="font-size:11.5px;color:var(--text-muted);text-align:right;">
+              Subida por: ${escapeHTML(pr.createdBy || state.db.config.headCoachName)}
+            </div>
+          </div>
+        `);
+      };
+
       function renderCoach() {
         const sub = state.coachSubTab;
         const dayMap = state.db.attendance[state.attendanceDate] || {};
         const curMs = state.timer.running ? state.timer.elapsedMs + (Date.now() - state.timer.startTs) : state.timer.elapsedMs;
+        const cats = ['ALL', 'U8', 'U10', 'U12', 'U14', 'U16', 'U18', 'Libre / Masters'];
+        const practices = (state.db.practices || []).filter(pr => state.practiceFilterCat === 'ALL' || pr.category === 'ALL' || pr.category === state.practiceFilterCat);
+        const callupPlayers = state.db.players.filter(p => state.callup.category === 'ALL' || p.category === state.callup.category);
+        const selectedCaptains = state.db.players.filter(p => (state.callup.captainIds || []).includes(p.id));
+        const savedMatches = state.db.matches || [];
 
         return `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
             <div>
               <div class="section-kicker">Módulo 4 • Operación en Cancha</div>
-              <h2 class="section-title">Asistencia, Estaciones, Combine y Convocatorias</h2>
+              <h2 class="section-title">Asistencia, Prácticas, Combine y Capitanes</h2>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               ${[
                 { id: 'attendance', label: 'Pase de Lista' },
+                { id: 'practices', label: '📋 Subir Prácticas' },
                 { id: 'sessions', label: 'Sesión y Cronómetro' },
                 { id: 'combine', label: 'Métricas Combine' },
-                { id: 'callup', label: 'Convocatoria Partido' }
+                { id: 'callup', label: '⭐ Convocatoria y Capitanes' }
               ].map(t => `
                 <button type="button" class="btn btn-sm ${sub === t.id ? 'btn-primary' : 'btn-secondary'}" onclick="state.coachSubTab='${t.id}';renderAll();">${t.label}</button>
               `).join('')}
@@ -2981,6 +3281,83 @@
                   </div>
                 `;
               }).join('')}
+            </div>
+          ` : ''}
+
+          ${sub === 'practices' ? `
+            <div class="grid-main-side">
+              <form class="card" onsubmit="submitPracticeForm(event)" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="card-title" style="margin-bottom:0;">📋 Subir Nueva Práctica / Playbook</div>
+                <div>
+                  <label class="label">Título de la Práctica *</label>
+                  <input type="text" name="title" class="input" required placeholder="Ej. Semana 5 — Defensa Zona y Rutas Profundas" />
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label class="label">Fecha *</label>
+                    <input type="date" name="date" class="input" required value="${new Date().toISOString().split('T')[0]}" />
+                  </div>
+                  <div>
+                    <label class="label">Categoría Destino</label>
+                    <select name="category" class="select">
+                      ${cats.map(c => `<option value="${c}">${c === 'ALL' ? 'Todas las categorías' : c}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="label">Enfoque / Objetivo Principal</label>
+                  <input type="text" name="focus" class="input" placeholder="Ej. Cobertura 2-3, blitz y lectura rápida del QB" />
+                </div>
+                <div>
+                  <label class="label">Plan Detallado / Ejercicios / Indicaciones</label>
+                  <textarea name="notes" class="textarea" placeholder="Escribe los bloques de la práctica, repeticiones y puntos clave..."></textarea>
+                </div>
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
+                  <label class="label">Adjuntar Diagrama, Foto de Pizarrón o PDF (Opcional)</label>
+                  <input type="file" accept="image/*,application/pdf" onchange="handlePracticeFileUpload(event)" class="input" style="padding:6px;" />
+                  <div id="practice-file-preview" style="margin-top:8px;text-align:center;">
+                    ${state.practiceDraftMedia.dataUrl
+                      ? (state.practiceDraftMedia.type === 'image'
+                        ? `<img src="${state.practiceDraftMedia.dataUrl}" style="max-height:110px;border-radius:8px;border:1px solid var(--toro-accent);" />`
+                        : `<span class="badge badge-green">📄 ${escapeHTML(state.practiceDraftMedia.name)}</span>`)
+                      : '<span style="font-size:11px;color:var(--text-muted);">Sube una foto de tus jugadas o un plan en PDF (máx. 900 KB)</span>'}
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">+ Subir y Publicar Práctica</button>
+                </div>
+              </form>
+
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                  <div class="card-title" style="margin-bottom:0;">Prácticas Publicadas (${practices.length})</div>
+                  <select class="select" style="width:auto;padding:5px 10px;font-size:12px;" onchange="state.practiceFilterCat=this.value;renderAll();">
+                    ${cats.map(c => `<option value="${c}" ${state.practiceFilterCat === c ? 'selected' : ''}>${c === 'ALL' ? 'Todas' : c}</option>`).join('')}
+                  </select>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  ${practices.length === 0 ? '<p style="font-size:13px;color:var(--text-muted);">Aún no hay prácticas subidas para esta categoría.</p>' : practices.map(pr => `
+                    <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                        <div>
+                          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px;">
+                            <span class="badge badge-purple">${escapeHTML(pr.date)}</span>
+                            <span class="badge badge-green">${pr.category === 'ALL' ? 'Todas' : escapeHTML(pr.category)}</span>
+                            ${pr.attachmentDataUrl ? `<span class="badge badge-amber">${pr.attachmentType === 'pdf' ? '📄 PDF' : '🖼️ Diagrama'}</span>` : ''}
+                          </div>
+                          <div style="font-weight:700;font-size:14px;">${escapeHTML(pr.title)}</div>
+                          ${pr.focus ? `<div style="font-size:12px;color:#c084fc;margin-top:2px;">${escapeHTML(pr.focus)}</div>` : ''}
+                          ${pr.notes ? `<p style="font-size:12px;color:var(--text-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHTML(pr.notes)}</p>` : ''}
+                        </div>
+                        <div style="display:flex;gap:5px;flex-shrink:0;">
+                          <button type="button" class="btn btn-primary btn-xs" onclick="openPracticeViewerModal('${pr.id}')">Ver</button>
+                          <button type="button" class="btn btn-danger btn-xs" onclick="deletePractice('${pr.id}')">✕</button>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
             </div>
           ` : ''}
 
@@ -3061,46 +3438,105 @@
           ` : ''}
 
           ${sub === 'callup' ? `
-            <div class="card">
+            <div class="card" style="margin-bottom:16px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                <div class="card-title" style="margin-bottom:0;">Convocatoria Oficial de Partido</div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div class="card-title" style="margin-bottom:0;">⭐ Convocatoria y Selección de Capitanes por Partido</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button type="button" class="btn btn-secondary btn-sm" onclick="selectEligibleCallup()">Auto-seleccionar Al Corriente</button>
-                  <button type="button" class="btn btn-success btn-sm" onclick="shareCallupWhatsApp()">Enviar Convocatoria por WhatsApp</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="saveMatchCallup()">💾 Guardar Partido y Capitanes</button>
+                  <button type="button" class="btn btn-success btn-sm" onclick="shareCallupWhatsApp()">WhatsApp</button>
                 </div>
               </div>
-              <div class="grid-4">
+
+              <div class="grid-4" style="margin-bottom:12px;">
                 <div>
                   <label class="label">Partido / Rival</label>
                   <input type="text" class="input" value="${escapeHTML(state.callup.opponent)}" oninput="state.callup.opponent=this.value" />
                 </div>
                 <div>
-                  <label class="label">Fecha</label>
-                  <input type="date" class="input" value="${escapeHTML(state.callup.date)}" onchange="state.callup.date=this.value" />
+                  <label class="label">Categoría del Partido</label>
+                  <select class="select" onchange="state.callup.category=this.value;renderAll();">
+                    ${cats.map(c => `<option value="${c}" ${state.callup.category === c ? 'selected' : ''}>${c === 'ALL' ? 'Todas las categorías' : c}</option>`).join('')}
+                  </select>
                 </div>
                 <div>
-                  <label class="label">Hora de Cita</label>
-                  <input type="time" class="input" value="${escapeHTML(state.callup.time)}" onchange="state.callup.time=this.value" />
+                  <label class="label">Fecha y Hora de Cita</label>
+                  <div style="display:flex;gap:6px;">
+                    <input type="date" class="input" value="${escapeHTML(state.callup.date)}" onchange="state.callup.date=this.value" />
+                    <input type="time" class="input" style="max-width:110px;" value="${escapeHTML(state.callup.time)}" onchange="state.callup.time=this.value" />
+                  </div>
                 </div>
                 <div>
                   <label class="label">Sede</label>
                   <input type="text" class="input" value="${escapeHTML(state.callup.venue)}" oninput="state.callup.venue=this.value" />
                 </div>
               </div>
+
+              <!-- Resumen de Capitanes Seleccionados -->
+              <div style="background:rgba(244,162,97,0.12);border:1px solid rgba(244,162,97,0.45);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="font-size:12.5px;">
+                  <strong style="color:var(--toro-gold);">⭐ Capitanes elegidos (${selectedCaptains.length}):</strong>
+                  ${selectedCaptains.length === 0
+                    ? '<span style="color:var(--text-muted);margin-left:6px;">Toca el botón "☆ Capitán" en cualquier jugador para designarlo capitán de este partido.</span>'
+                    : selectedCaptains.map(p => `<span class="badge badge-amber" style="margin-left:6px;">⭐ #${escapeHTML(p.jersey)} ${escapeHTML(p.name)}</span>`).join('')}
+                </div>
+                <span class="badge badge-purple">Convocados: ${state.callup.selectedIds.length}</span>
+              </div>
+
               <div class="grid-2">
-                ${state.db.players.map(p => {
+                ${callupPlayers.length === 0 ? '<p style="font-size:13px;color:var(--text-muted);">No hay jugadores en esta categoría.</p>' : callupPlayers.map(p => {
                   const checked = state.callup.selectedIds.includes(p.id);
+                  const isCaptain = (state.callup.captainIds || []).includes(p.id);
                   return `
-                    <div onclick="toggleCallupPlayer('${p.id}')" style="cursor:pointer;background:${checked ? 'rgba(157,78,221,0.2)' : 'var(--bg-obsidian)'};border:1px solid ${checked ? 'var(--toro-accent)' : 'var(--border-color)'};border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                    <div onclick="toggleCallupPlayer('${p.id}')" style="cursor:pointer;background:${isCaptain ? 'rgba(244,162,97,0.14)' : (checked ? 'rgba(157,78,221,0.2)' : 'var(--bg-obsidian)')};border:1px solid ${isCaptain ? 'var(--toro-gold)' : (checked ? 'var(--toro-accent)' : 'var(--border-color)')};border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                       <div>
                         <strong>${checked ? '✅' : '⬜'} #${escapeHTML(p.jersey)} ${escapeHTML(p.name)}</strong>
                         <div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(p.category)} • ${escapeHTML(p.position)}</div>
                       </div>
-                      ${getPaymentBadge(p.paymentStatus)}
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        ${getPaymentBadge(p.paymentStatus)}
+                        <button type="button" class="btn btn-xs ${isCaptain ? 'btn-accent' : 'btn-secondary'}" style="${isCaptain ? 'background:#d97706;color:#fff;border-color:#f59e0b;' : ''}" onclick="event.stopPropagation(); toggleMatchCaptain('${p.id}')">
+                          ${isCaptain ? '⭐ Capitán' : '☆ Capitán'}
+                        </button>
+                      </div>
                     </div>
                   `;
                 }).join('')}
               </div>
+            </div>
+
+            <!-- Historial de Partidos y Capitanes -->
+            <div class="card">
+              <div class="card-title">🏆 Historial de Partidos y Capitanes Designados (${savedMatches.length})</div>
+              ${savedMatches.length === 0 ? '<p style="font-size:13px;color:var(--text-muted);">Aún no has guardado partidos. Elige tus convocados y capitanes arriba y pulsa "Guardar Partido y Capitanes" para llevar el control de rotación.</p>' : `
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  ${savedMatches.map(m => {
+                    const caps = state.db.players.filter(p => (m.captainIds || []).includes(p.id));
+                    return `
+                      <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                        <div>
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+                            <span class="badge badge-purple">${escapeHTML(m.date)} • ${escapeHTML(m.time)} hrs</span>
+                            <span class="badge badge-green">${m.category === 'ALL' ? 'Todas' : escapeHTML(m.category)}</span>
+                            <span class="badge badge-purple">${(m.selectedIds || []).length} convocados</span>
+                          </div>
+                          <div style="font-weight:700;font-size:14.5px;">${escapeHTML(m.opponent)}</div>
+                          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Sede: ${escapeHTML(m.venue)}</div>
+                          <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                            <span style="font-size:11.5px;font-weight:700;color:var(--toro-gold);">Capitanes:</span>
+                            ${caps.length === 0 ? '<span style="font-size:11.5px;color:var(--text-muted);">Sin capitanes asignados</span>' : caps.map(p => `<span class="badge badge-amber">⭐ #${escapeHTML(p.jersey)} ${escapeHTML(p.name)}</span>`).join('')}
+                          </div>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                          <button type="button" class="btn btn-secondary btn-xs" onclick="loadMatchIntoCallup('${m.id}')">Cargar</button>
+                          <button type="button" class="btn btn-success btn-xs" onclick="shareCallupWhatsApp('${m.id}')">WhatsApp</button>
+                          <button type="button" class="btn btn-danger btn-xs" onclick="deleteSavedMatch('${m.id}')">✕</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
             </div>
           ` : ''}
         `;
@@ -3242,6 +3678,7 @@
 
       function renderReglamento() {
         const pl = state.db.players.find(p => p.id === state.reglamentoPlayerId) || state.db.players[0];
+        const canSelectAny = !state.lockedAppRole || state.lockedAppRole === 'admin' || state.lockedAppRole === 'coach';
         return `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
             <div>
@@ -3279,12 +3716,14 @@
               <div class="card-title">Firma Digital de Conformidad</div>
               ${!pl ? '<p style="font-size:13px;color:var(--text-muted);">Registra primero un jugador para firmar.</p>' : `
                 <div style="display:flex;flex-direction:column;gap:10px;">
-                  <div>
-                    <label class="label">Expediente del Jugador</label>
-                    <select class="select" onchange="state.reglamentoPlayerId=this.value;renderAll();">
-                      ${state.db.players.map(p => `<option value="${p.id}" ${p.id === pl.id ? 'selected' : ''}>${escapeHTML(p.name)} (${escapeHTML(p.id)})</option>`).join('')}
-                    </select>
-                  </div>
+                  ${canSelectAny ? `
+                    <div>
+                      <label class="label">Expediente del Jugador</label>
+                      <select class="select" onchange="state.reglamentoPlayerId=this.value;renderAll();">
+                        ${state.db.players.map(p => `<option value="${p.id}" ${p.id === pl.id ? 'selected' : ''}>${escapeHTML(p.name)} (${escapeHTML(p.id)})</option>`).join('')}
+                      </select>
+                    </div>
+                  ` : `<div style="font-size:12.5px;color:#cbd5e1;">Expediente: <strong>${escapeHTML(pl.name)} (${escapeHTML(pl.id)})</strong></div>`}
                   <div>
                     <label class="label">Nombre del Padre / Tutor que firma</label>
                     <input type="text" id="reglamento-signer-input" class="input" value="${escapeHTML(pl.reglamentoSigner || pl.tutorName)}" />
@@ -3313,7 +3752,159 @@
       }
 
       // =========================================================================
-      // MÓDULO 6: PORTAL PADRES Y JUGADOR
+      // BÚSQUEDA PRIVADA POR MATRÍCULA (PARA APPS INSTALADAS DE JUGADOR Y PAPÁS)
+      // =========================================================================
+      window.lookupMemberByCode = function(e, targetField) {
+        e.preventDefault();
+        const code = String(new FormData(e.target).get('matricula') || '').trim().toUpperCase();
+        const found = state.db.players.find(p => p.id.toUpperCase() === code || (p.curp && p.curp.toUpperCase() === code));
+        if (!found) {
+          showToast('No encontramos esa matrícula o CURP. Verifica con Dirección.');
+          return;
+        }
+        state.parentPlayerId = found.id;
+        state.playerPortalId = found.id;
+        state.reglamentoPlayerId = found.id;
+        SafeStorage.set(found.id, MEMBER_KEY);
+        showToast('Perfil cargado: ' + found.name);
+        renderAll();
+      };
+
+      // =========================================================================
+      // MÓDULO 6A: PORTAL EXCLUSIVO PARA JUGADORES (ATLETAS)
+      // =========================================================================
+      function renderPlayerPortal() {
+        const pl = state.db.players.find(p => p.id === state.playerPortalId) || state.db.players[0];
+        if (!pl) {
+          return '<div class="card"><p style="color:var(--text-muted);">Aún no hay jugadores registrados en la academia.</p></div>';
+        }
+        const m = pl.metrics || {};
+        const attDates = Object.keys(state.db.attendance);
+        let attended = 0;
+        attDates.forEach(d => {
+          const v = state.db.attendance[d][pl.id];
+          if (v === 'presente' || v === 'retardo') attended++;
+        });
+        const attPct = attDates.length > 0 ? Math.round((attended / attDates.length) * 100) : 100;
+        const isLockedPlayer = state.lockedAppRole === 'player';
+        const myCaptainMatches = (state.db.matches || []).filter(mt => (mt.captainIds || []).includes(pl.id));
+        const myPractices = (state.db.practices || []).filter(pr => pr.category === 'ALL' || pr.category === pl.category);
+
+        return `
+          <div class="hero-banner">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <img src="${pl.photo || generateDemoAvatar(pl.name.slice(0,2).toUpperCase(), pl.jersey, '#552583')}" style="width:74px;height:74px;border-radius:16px;object-fit:cover;border:3px solid var(--toro-accent);" />
+              <div>
+                <div class="section-kicker">App Jugadores • Matrícula ${escapeHTML(pl.id)}</div>
+                <h2 class="section-title">#${escapeHTML(pl.jersey)} ${escapeHTML(pl.name)}</h2>
+                <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                  <span class="badge badge-purple">Categoría ${escapeHTML(pl.category)}</span>
+                  <span class="badge badge-purple">${escapeHTML(pl.position)}</span>
+                  <span class="badge ${attPct >= 80 ? 'badge-green' : 'badge-amber'}">Asistencia ${attPct}%</span>
+                  ${myCaptainMatches.length > 0 ? `<span class="badge badge-amber">⭐ Capitán (${myCaptainMatches.length} partido${myCaptainMatches.length > 1 ? 's' : ''})</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCredentialModal('${pl.id}')">🪪 Mi Credencial QR</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="state.reglamentoPlayerId='${pl.id}';setTab('reglamento');">📜 Reglamento</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            ${isLockedPlayer ? `
+              <form onsubmit="lookupMemberByCode(event, 'player')" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;">
+                <div style="flex:1;min-width:180px;">
+                  <label class="label">Cambiar de Jugador (Ingresa tu Matrícula o CURP)</label>
+                  <input type="text" name="matricula" class="input" placeholder="Ej. TOR-001" style="text-transform:uppercase;font-family:var(--font-mono);" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Cargar Mi Perfil</button>
+              </form>
+            ` : `
+              <label class="label">Vista previa por Jugador</label>
+              <select class="select" onchange="state.playerPortalId=this.value;renderAll();">
+                ${state.db.players.map(p => `<option value="${p.id}" ${p.id === pl.id ? 'selected' : ''}>#${escapeHTML(p.jersey)} ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`).join('')}
+              </select>
+            `}
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">⚡ Mis Métricas Físicas (Combine Toros)</div>
+            <div class="grid-4" style="margin-bottom:0;">
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:12px;padding:12px;text-align:center;">
+                <div class="kpi-label">40 Yardas</div>
+                <div class="kpi-value" style="color:var(--toro-accent);">${m.fortyYard ? m.fortyYard + 's' : '—'}</div>
+                <div class="kpi-sub">Velocidad lineal</div>
+              </div>
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:12px;padding:12px;text-align:center;">
+                <div class="kpi-label">Pro Agility 5-10-5</div>
+                <div class="kpi-value" style="color:var(--toro-accent);">${m.proAgility ? m.proAgility + 's' : '—'}</div>
+                <div class="kpi-sub">Cambio de dirección</div>
+              </div>
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:12px;padding:12px;text-align:center;">
+                <div class="kpi-label">Salto Vertical</div>
+                <div class="kpi-value" style="color:var(--success);">${m.verticalJump ? m.verticalJump + ' cm' : '—'}</div>
+                <div class="kpi-sub">Potencia explosiva</div>
+              </div>
+              <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:12px;padding:12px;text-align:center;">
+                <div class="kpi-label">Cono L</div>
+                <div class="kpi-value" style="color:var(--toro-gold);">${m.lCone ? m.lCone + 's' : '—'}</div>
+                <div class="kpi-sub">Agilidad en ruta</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Entrenamientos y Mi Equipamiento</div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
+                  <strong style="color:var(--toro-accent);">Uniforme Oficial TAT</strong>
+                  <div style="margin-top:3px;">Talla <strong>${escapeHTML(pl.tatSize)}</strong> • Estatus: <span class="badge ${pl.tatStatus === 'Entregado' ? 'badge-green' : 'badge-amber'}">${escapeHTML(pl.tatStatus || 'Pendiente')}</span></div>
+                </div>
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
+                  <strong style="color:var(--toro-accent);">Horarios y Sede</strong>
+                  <div style="margin-top:3px;color:#e2e8f0;">${escapeHTML(state.db.config.trainingDays)}</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHTML(state.db.config.trainingVenue)}</div>
+                </div>
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;">
+                  <strong style="color:var(--toro-accent);">Torneos Vigentes</strong>
+                  <div style="margin-top:3px;color:#cbd5e1;">${escapeHTML(state.db.config.tournaments)}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">📋 Prácticas y Avisos del Coach</div>
+              ${myPractices.length > 0 ? `
+                <div style="margin-bottom:12px;">
+                  <div style="font-size:11px;font-weight:700;color:var(--toro-accent);text-transform:uppercase;margin-bottom:6px;">Prácticas para tu categoría (${escapeHTML(pl.category)})</div>
+                  ${myPractices.slice(0, 4).map(pr => `
+                    <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                      <div>
+                        <span class="badge badge-green">${escapeHTML(pr.date)}</span>
+                        <div style="font-weight:700;font-size:13px;margin-top:3px;">${escapeHTML(pr.title)}</div>
+                        ${pr.focus ? `<div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(pr.focus)}</div>` : ''}
+                      </div>
+                      <button type="button" class="btn btn-primary btn-xs" onclick="openPracticeViewerModal('${pr.id}')">Ver</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+              ${state.db.notices.length === 0 ? '<p style="font-size:12.5px;color:var(--text-muted);">Sin avisos publicados.</p>' : state.db.notices.slice().reverse().map(n => `
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:10px;padding:10px 12px;margin-bottom:8px;">
+                  <span class="badge badge-purple">${escapeHTML(n.date)}</span>
+                  <div style="font-weight:700;margin-top:4px;">${escapeHTML(n.title)}</div>
+                  <p style="font-size:12px;color:#cbd5e1;margin-top:3px;">${escapeHTML(n.body)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // =========================================================================
+      // MÓDULO 6B: PORTAL PADRES DE FAMILIA
       // =========================================================================
       function renderParentPortal() {
         const pl = state.db.players.find(p => p.id === state.parentPlayerId) || state.db.players[0];
@@ -3328,13 +3919,14 @@
           if (v === 'presente' || v === 'retardo') attended++;
         });
         const attPct = attDates.length > 0 ? Math.round((attended / attDates.length) * 100) : 100;
+        const isLockedParent = state.lockedAppRole === 'parent';
 
         return `
           <div class="hero-banner">
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
               <img src="${pl.photo || generateDemoAvatar(pl.name.slice(0,2).toUpperCase(), pl.jersey, '#552583')}" style="width:68px;height:68px;border-radius:14px;object-fit:cover;border:2px solid var(--toro-accent);" />
               <div>
-                <div class="section-kicker">Portal Padres y Jugador • Matrícula ${escapeHTML(pl.id)}</div>
+                <div class="section-kicker">Portal Padres de Familia • Matrícula ${escapeHTML(pl.id)}</div>
                 <h2 class="section-title">${escapeHTML(pl.name)}</h2>
                 <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
                   <span class="badge badge-purple">Categoría ${escapeHTML(pl.category)}</span>
@@ -3344,20 +3936,28 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openCredentialModal('${pl.id}')">Mi Credencial</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCredentialModal('${pl.id}')">Credencial</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="openAcceptanceLetterModal('${pl.id}')">Carta de Aceptación</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="state.reglamentoPlayerId='${pl.id}';setTab('reglamento');">Reglamento</button>
             </div>
           </div>
 
-          ${!state.lockedParentMode ? `
-            <div class="card" style="margin-bottom:16px;">
+          <div class="card" style="margin-bottom:16px;">
+            ${isLockedParent ? `
+              <form onsubmit="lookupMemberByCode(event, 'parent')" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;">
+                <div style="flex:1;min-width:180px;">
+                  <label class="label">Consultar Expediente de mi Hijo(a) (Matrícula o CURP)</label>
+                  <input type="text" name="matricula" class="input" placeholder="Ej. TOR-001" style="text-transform:uppercase;font-family:var(--font-mono);" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Buscar Expediente</button>
+              </form>
+            ` : `
               <label class="label">Consultar Expediente por Jugador</label>
               <select class="select" onchange="state.parentPlayerId=this.value;renderAll();">
                 ${state.db.players.map(p => `<option value="${p.id}" ${p.id === pl.id ? 'selected' : ''}>${escapeHTML(p.id)} — ${escapeHTML(p.name)} (${escapeHTML(p.category)})</option>`).join('')}
               </select>
-            </div>
-          ` : ''}
+            `}
+          </div>
 
           <div class="grid-3" style="margin-bottom:16px;">
             <div class="card">
@@ -3409,7 +4009,7 @@
       }
 
       // =========================================================================
-      // MÓDULO 7: CONFIGURACIÓN INSTITUCIONAL, SEGURIDAD Y FIREBASE
+      // MÓDULO 7: CONFIGURACIÓN INSTITUCIONAL, 4 APPS INSTALABLES Y FIREBASE
       // =========================================================================
       window.saveAcademyConfig = function(e) {
         e.preventDefault();
@@ -3452,27 +4052,24 @@
         renderAll();
       };
 
-      window.copyParentLink = function() {
-        const base = window.location.href.split('?')[0];
-        const link = `${base}?modo=padres&m=${encodeURIComponent(state.parentPlayerId || 'TOR-001')}`;
-        const tmp = document.createElement('textarea');
-        tmp.value = link;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        tmp.remove();
-        showToast('Enlace Modo Padres copiado al portapapeles');
+      function getInstallUrlForRole(appKey) {
+        const base = window.location.href.split('?')[0].split('#')[0];
+        return `${base}?app=${appKey}`;
+      }
+
+      window.copyInstallLink = function(appKey, label) {
+        copyTextToClipboard(getInstallUrlForRole(appKey), `Enlace de ${label} copiado`);
+      };
+
+      window.shareInstallLinkWA = function(appKey, label) {
+        const url = getInstallUrlForRole(appKey);
+        const msg = `🏈 Hola, te compartimos el enlace para instalar tu app oficial *${label}* de la Academia Toros de Tequisquiapan:\n${url}\n\nÁbrelo en Chrome (Android) o Safari (iPhone) y toca "Instalar" / "Agregar a inicio".`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
       };
 
       window.copyFirebaseRules = function() {
         const rules = JSON.stringify({ rules: { [state.fb.nodePath || 'torosAcademyPro']: { '.read': true, '.write': true } } }, null, 2);
-        const tmp = document.createElement('textarea');
-        tmp.value = rules;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        tmp.remove();
-        showToast('Reglas JSON copiadas');
+        copyTextToClipboard(rules, 'Reglas JSON copiadas');
       };
 
       window.confirmResetEmpty = function() {
@@ -3494,6 +4091,8 @@
         state.db.expenses = [];
         state.db.attendance = {};
         state.db.notices = [];
+        state.db.practices = [];
+        state.db.matches = [];
         saveState();
         closeModal();
         showToast('Base de datos limpia y lista para producción');
@@ -3504,11 +4103,40 @@
         const cfg = state.db.config;
         const fb = state.fb;
         const rulesSample = JSON.stringify({ rules: { [fb.nodePath || 'torosAcademyPro']: { '.read': true, '.write': true } } }, null, 2);
+        const installCards = [
+          { key: 'admin', icon: '🛡️', label: 'Toros Admin', desc: 'Dirección, Tesorería, Egresos y Configuración' },
+          { key: 'coach', icon: '⏱️', label: 'Toros Coach', desc: 'Asistencia, Cronómetro, Combine y Convocatorias' },
+          { key: 'jugador', icon: '⚡', label: 'Toros Jugador', desc: 'Perfil Deportivo, Combine, Credencial QR y Avisos' },
+          { key: 'papas', icon: '👨‍👩‍👧', label: 'Toros Papás', desc: 'Pagos, Recibos, Carta, Reglamento y Asistencia' }
+        ];
 
         return `
           <div style="margin-bottom:16px;">
-            <div class="section-kicker">Módulo 7 • Identidad, Seguridad y Nube</div>
+            <div class="section-kicker">Módulo 7 • Identidad, 4 Apps Instalables y Nube</div>
             <h2 class="section-title">Configuración Institucional y Conexión Firebase</h2>
+          </div>
+
+          <!-- 4 Enlaces Instalables Independientes -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title">📲 4 Aplicaciones Instalables Independientes (Misma Nube)</div>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">
+              Cada enlace instala su propia app en teléfonos, tablets o computadoras con su nombre y acceso dedicado al rol correspondiente.
+            </p>
+            <div class="grid-4" style="margin-bottom:0;">
+              ${installCards.map(c => `
+                <div style="background:var(--bg-obsidian);border:1px solid var(--border-color);border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+                  <div>
+                    <div style="font-weight:800;font-size:14px;">${c.icon} ${c.label}</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${c.desc}</div>
+                    <div style="font-family:var(--font-mono);font-size:10px;color:#c084fc;margin-top:6px;word-break:break-all;">?app=${c.key}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-primary btn-xs" onclick="copyInstallLink('${c.key}', '${c.label}')">Copiar Enlace</button>
+                    <button type="button" class="btn btn-success btn-xs" onclick="shareInstallLinkWA('${c.key}', '${c.label}')">WhatsApp</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
           </div>
 
           <div class="grid-main-side">
@@ -3631,8 +4259,7 @@
               </form>
 
               <div class="card" style="display:flex;flex-direction:column;gap:10px;">
-                <div class="card-title" style="margin-bottom:2px;">Enlace Modo Padres y Mantenimiento</div>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="copyParentLink()">Copiar Enlace Directo Modo Padres</button>
+                <div class="card-title" style="margin-bottom:2px;">Mantenimiento</div>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="triggerLogoUpload()">Cambiar Escudo Oficial</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="confirmResetEmpty()">Limpiar Datos Demo (Iniciar en Cero)</button>
               </div>
@@ -3720,6 +4347,24 @@
         renderNavigation();
         const root = document.getElementById('app-root');
         if (!root) return;
+
+        // Pantalla de bloqueo por PIN al abrir directamente ?app=admin o ?app=coach
+        if (state.lockedAppRole && (state.lockedAppRole === 'admin' || state.lockedAppRole === 'coach') && state.db.config.requirePin && !state.pinVerifiedForSession) {
+          const ed = APP_EDITION_META[state.lockedAppRole];
+          root.innerHTML = `
+            <div class="card" style="max-width:420px;margin:40px auto;text-align:center;">
+              <div style="margin-bottom:12px;">${renderLogoVisual(64)}</div>
+              <h2 class="section-title" style="font-size:22px;">Acceso ${escapeHTML(ed.shortName)}</h2>
+              <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 14px 0;">Ingresa tu PIN de seguridad para abrir esta aplicación.</p>
+              <form onsubmit="unlockSessionPin(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <input type="password" inputmode="numeric" name="pin" class="input" required autofocus placeholder="PIN" style="text-align:center;font-size:18px;letter-spacing:4px;" />
+                <button type="submit" class="btn btn-primary">Desbloquear</button>
+              </form>
+            </div>
+          `;
+          return;
+        }
+
         let html = '';
         switch (state.tab) {
           case 'dashboard': html = renderDashboard(); break;
@@ -3727,6 +4372,7 @@
           case 'payments': html = renderPayments(); break;
           case 'coach': html = renderCoach(); break;
           case 'reglamento': html = renderReglamento(); break;
+          case 'player_portal': html = renderPlayerPortal(); break;
           case 'parent': html = renderParentPortal(); break;
           case 'config': html = renderConfig(); break;
           default: html = renderDashboard();

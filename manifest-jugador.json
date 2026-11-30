@@ -1,0 +1,32 @@
+{
+  "id": "./?app=jugador",
+  "name": "Toros Academy — Jugadores",
+  "short_name": "Toros Jugador",
+  "description": "Perfil Deportivo, Credencial QR, Métricas Combine y Avisos — Toros de Tequisquiapan",
+  "start_url": "./?app=jugador",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0c10",
+  "theme_color": "#552583",
+  "icons": [
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-toros.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}
